@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노로그인 무료경품 · 똥해</title>
+<meta name="description" content="로그인 없이, 인스타그램 팔로우 없이 1분 만에 응모하는 최신 무료경품·설문·퀴즈 이벤트 모음 — 똥해">
+<meta name="keywords" content="노로그인 무료경품, 무료경품 이벤트, 로그인 없는 이벤트, 설문조사 이벤트, 퀴즈 정답, 경품 모음, 똥해">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="q9RFP7HIBsDZJDrgQICVPkYaLHcqb1bQYfHvMROtA3E" />
+<meta property="og:type" content="website">
+<meta property="og:title" content="노로그인 무료경품 · 똥해">
+<meta property="og:description" content="회원가입·인스타 팔로우 없이 1분 만에 끝나는 최신 무료경품·설문·퀴즈 모음">
+<meta property="og:locale" content="ko_KR">
+<style>
+/*
+  세 가지 물건 후보:
+  1. 초록 펠트 복권방 카운터 위의 절취선 경품 응모권 보드 (선명한 에메랄드 초록 바탕 + 크림 티켓)
+  2. 동네 문구점 뽑기 기계 캡슐 선반 (파스텔 유리통 + 은색 다이얼)
+  3. 지하철역 노란 전광판 안내판 (검은 도트 매트릭스 + 노랑 글씨)
+
+  선택: 1번 — 초록 펠트 복권방 응모권 보드.
+  이유: '똥해'(초록색 복슬복슬한 ㅍ 캐릭터)와 '노로그인 경품'의 직관적인 행운·응모권 이미지를 한 번에 담는 색이자,
+  일반 흰색 앱 카드와 완전히 다른 개성으로 남들에게 공유했을 때도 한눈에 기억된다.
+  배경: 맑고 진한 에메랄드 펠트(#15803d, 다크모드 #0b3b22).
+  배치: 상단 간판 + 실시간 카운터 + 절취선 경품 티켓들이 모바일은 1열, 넓은 화면은 2~3열 그리드로 펼쳐진다.
+*/
+
+:root {
+  --bg: #15803d;
+  --bg-deep: #116631;
+  --bg-dot: rgba(255, 255, 255, 0.08);
+  --surface: #fffdf5;
+  --surface-alt: #f4f1e4;
+  --ink: #17231b;
+  --ink-muted: #4b5e51;
+  --line: #d7d2bd;
+  --accent: #facc15;
+  --accent-ink: #1a1600;
+  --stamp: #dc2626;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --chip-bg: rgba(255, 253, 245, 0.16);
+  --chip-ink: #fffdf5;
+  --chip-active-bg: #facc15;
+  --chip-active-ink: #1a1600;
+  --shadow: 0 6px 0 rgba(10, 48, 24, 0.28);
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c3d22;
+    --bg-deep: #072816;
+    --bg-dot: rgba(255, 255, 255, 0.045);
+    --surface: #142b1e;
+    --surface-alt: #1b3827;
+    --ink: #f3f7f4;
+    --ink-muted: #a6bfb0;
+    --line: #29503a;
+    --accent: #fde047;
+    --accent-ink: #191500;
+    --stamp: #f87171;
+    --ok: #86efac;
+    --ok-bg: #144528;
+    --warn: #fcd34d;
+    --warn-bg: #453109;
+    --chip-bg: rgba(255, 255, 255, 0.1);
+    --chip-ink: #f3f7f4;
+    --chip-active-bg: #fde047;
+    --chip-active-ink: #191500;
+    --shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+}
+
+/* Header Signboard */
+.signboard {
+  background: var(--surface);
+  border: 3px solid var(--accent);
+  border-radius: 22px;
+  padding: 18px 18px 16px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.sign-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mascot {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: #22c55e;
+  border: 2.5px solid var(--ink);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: clamp(23px, 5.2vw, 34px);
+  line-height: 1.12;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.live-pill {
+  flex: 0 0 auto;
+  background: var(--ok-bg);
+  color: var(--ok);
+  border: 1.5px solid var(--ok);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Counter Strip */
+.counters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.counter {
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.counter .num {
+  font-family: "Barlow Condensed", "Jua", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.counter .lbl {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+/* Controls */
+.controls {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 46px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 253, 245, 0.35);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  padding: 0 14px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+}
+
+.sort-select {
+  flex: 0 0 auto;
+  height: 46px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 253, 245, 0.35);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.chip-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.chip-scroll::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 253, 245, 0.35);
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.chip:active { transform: scale(0.95); }
+
+.chip.active {
+  background: var(--chip-active-bg);
+  color: var(--chip-active-ink);
+  border-color: var(--chip-active-bg);
+}
+
+/* Ticket Grid */
+.ticket-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 720px) {
+  .ticket-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1020px) {
+  .ticket-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ticket {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  transition: opacity 0.2s ease, transform 0.12s ease;
+  min-width: 0;
+}
+
+.ticket.is-done {
+  opacity: 0.72;
+}
+
+.ticket-body {
+  padding: 15px 16px 12px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticket-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dday {
+  font-family: "Barlow Condensed", "Pretendard", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+}
+
+.dday.urgent {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.tag.big {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.ticket-host {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.ticket-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 19px;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.ticket-prize {
+  background: var(--surface-alt);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.ticket-sub {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.hint-box {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.hint-btn {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--warn);
+  background: transparent;
+  color: var(--warn);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 12px;
+  text-align: left;
+}
+
+/* Perforation divider */
+.perf {
+  position: relative;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.perf::before {
+  content: "";
+  width: 100%;
+  border-top: 2px dashed var(--line);
+}
+
+.perf::after,
+.perf .notch-l {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  top: 0;
+}
+.perf .notch-l { left: -8px; }
+.perf::after { right: -8px; }
+
+/* Actions */
+.ticket-foot {
+  padding: 8px 14px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.btn-go {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--surface);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 800;
+  padding: 0 14px;
+  transition: transform 0.1s ease;
+}
+.btn-go:active { transform: scale(0.97); }
+
+.btn-check {
+  min-height: 46px;
+  min-width: 92px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 12px;
+  transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+}
+.btn-check:active { transform: scale(0.95); }
+
+.ticket.is-done .btn-check {
+  background: var(--stamp);
+  border-color: var(--stamp);
+  color: #fff;
+}
+
+.stamp-mark {
+  display: none;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: 2.5px solid var(--stamp);
+  color: var(--stamp);
+  font-family: "Jua", sans-serif;
+  font-size: 14px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  transform: rotate(-10deg);
+  background: var(--surface);
+  pointer-events: none;
+}
+
+.ticket.is-done .stamp-mark {
+  display: block;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Footer note */
+.footer-box {
+  margin-top: 22px;
+  background: var(--bg-deep);
+  color: #eefbf3;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.footer-box strong { color: var(--accent); }
+.footer-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="signboard">
+    <div class="sign-top">
+      <div class="brand">
+        <div class="mascot" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <rect x="6" y="7" width="24" height="4.5" rx="2.2" fill="#17231b"/>
+            <rect x="11" y="10" width="4.5" height="16" rx="2" fill="#17231b"/>
+            <rect x="20.5" y="10" width="4.5" height="16" rx="2" fill="#17231b"/>
+            <rect x="5" y="24.5" width="26" height="4.5" rx="2.2" fill="#17231b"/>
+            <circle cx="15" cy="18" r="1.8" fill="#fffdf5"/>
+            <circle cx="21" cy="18" r="1.8" fill="#fffdf5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>노로그인 무료경품 · 똥해</h1>
+          <p>회원가입·인스타 팔로우 없이 1분 만에 끝나는 무료경품 이벤트만 모았어요</p>
+        </div>
+      </div>
+      <div class="live-pill">2026.12.27 기준</div>
+    </div>
+
+    <div class="counters">
+      <div class="counter">
+        <div class="num" id="stat-total">0</div>
+        <div class="lbl">진행 중 무료 경품</div>
+      </div>
+      <div class="counter">
+        <div class="num" id="stat-winners">0</div>
+        <div class="lbl">총 추첨 인원</div>
+      </div>
+      <div class="counter">
+        <div class="num" id="stat-done">0</div>
+        <div class="lbl">내가 응모한 건</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="검색과 필터">
+    <div class="search-row">
+      <input id="search-input" class="search-input" type="search" placeholder="기관명·경품 검색 (예: 네이버페이, 커피, 상품권)" aria-label="경품 검색">
+      <select id="sort-select" class="sort-select" aria-label="정렬">
+        <option value="deadline">마감 임박순</option>
+        <option value="prize">경품 큰 순</option>
+        <option value="winners">인원 많은 순</option>
+      </select>
+    </div>
+    <div class="chip-scroll" id="filter-chips" role="tablist">
+      <button class="chip active" data-filter="all" type="button">전체</button>
+      <button class="chip" data-filter="soon" type="button">오늘·곧 마감</button>
+      <button class="chip" data-filter="big" type="button">고액·대박</button>
+      <button class="chip" data-filter="quiz" type="button">퀴즈·정답</button>
+      <button class="chip" data-filter="survey" type="button">설문·투표</button>
+      <button class="chip" data-filter="todo" type="button">안 한 것만</button>
+    </div>
+  </section>
+
+  <main class="ticket-grid" id="ticket-grid" aria-live="polite"></main>
+
+  <footer class="footer-box">
+    <strong>안내</strong> · 여기 올라온 링크는 모두 로그인·인스타그램 없이 응모할 수 있도록 직접 확인한 무료 이벤트만 골랐습니다. 마감 시각·경품·당첨 인원은 주최 기관 사정에 따라 바뀔 수 있으니 제출 전 원문 안내를 한 번 더 확인하세요.
+    <div style="margin-top:8px;opacity:0.9;">매일 새로운 노로그인·노인스타 무료 경품을 확인해 업데이트합니다. (운영: 똥해 노로그인 경품)</div>
+  </footer>
+</div>
+
+<script>
+const EVENTS = [
+  {
+    id: "snfs-20261227",
+    host: "성남시장애인가족지원센터",
+    title: "행복을 잇는 가로세로 퀴즈",
+    prize: "다이소 5,000원권 · 선착순 200명",
+    prizeValue: 5000,
+    winners: 200,
+    deadline: "2026-12-27",
+    deadlineLabel: "12/27(일) 24:00 마감",
+    announce: "2026-12-29(화) 발송 예정",
+    category: "quiz",
+    hint: "휠체어 · 수어 · 한국인 · 인권 · 권리",
+    note: "선착순 200명이라 조기 마감될 수 있어요.",
+    url: "https://forms.gle/N9G5fJgRE18RRhTb9"
+  },
+  {
+    id: "coast-20261228",
+    host: "해양수산부 연안포털",
+    title: "연안상식 퀴즈 이벤트",
+    prize: "기프티콘 5,000원 상당 · 100명",
+    prizeValue: 5000,
+    winners: 100,
+    deadline: "2026-12-28",
+    deadlineLabel: "12/28(월) 마감",
+    announce: "개별 연락",
+    category: "quiz",
+    hint: "④ 해수욕장 시설 이용료",
+    note: "객관식 1문항 · 1분 컷",
+    url: "https://coast.mof.go.kr/coastScene/event/quiz.do"
+  },
+  {
+    id: "olympic-20261228",
+    host: "한국체육산업개발",
+    title: "올림픽공원 공연장 인지도 조사",
+    prize: "커피 쿠폰 · 100명",
+    prizeValue: 4500,
+    winners: 100,
+    deadline: "2026-12-28",
+    deadlineLabel: "12/28(월) 15:00 마감",
+    announce: "2027-01-04(월) 예정(비공식)",
+    category: "survey",
+    hint: "",
+    note: "방문 경험 없어도 응답 가능 · 네이버폼",
+    url: "https://form.naver.com/response/7hjqyk9l8hE"
+  },
+  {
+    id: "ggcf-20261228",
+    host: "경기문화재단",
+    title: "고객소통채널 이용자 만족도 조사",
+    prize: "GS25 2,000원권 · 300명",
+    prizeValue: 2000,
+    winners: 300,
+    deadline: "2026-12-28",
+    deadlineLabel: "12/28(월) 23:59 마감",
+    announce: "2026-12-31(목) 예정",
+    category: "survey",
+    hint: "",
+    note: "이용 경험 없음 선택 가능 · 구글폼",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSeZEkNvsSC-AUp7UPAo_0B0KoZo0xmlur5A40WGzwvPJ0XlSg/viewform"
+  },
+  {
+    id: "kocca-sns-20261230",
+    host: "한국콘텐츠진흥원(KOCCA)",
+    title: "SNS 이용 만족도 및 정책사업 체감도 조사",
+    prize: "네이버페이 1만 원권 · 250명",
+    prizeValue: 10000,
+    winners: 250,
+    deadline: "2026-12-30",
+    deadlineLabel: "12/30(수) 23:59 마감",
+    announce: "2027-01-07(목) 예정(비공식)",
+    category: "survey",
+    hint: "",
+    note: "팔로우 채널 없음 선택 가능 · 당첨 인원 큼",
+    url: "https://form.naver.com/response/9y1ZKj5HJeS"
+  },
+  {
+    id: "kuc-20261230",
+    host: "국민통합위원회",
+    title: "웹진 《마음을 잇다》 12월호 퀴즈",
+    prize: "네이버페이 1만 원(50명) + 편의점 5천 원(100명)",
+    prizeValue: 10000,
+    winners: 150,
+    deadline: "2026-12-30",
+    deadlineLabel: "12/30(수) 23:59 마감",
+    announce: "2026-12-31(목) 발표",
+    category: "quiz",
+    hint: "④ 대한민국 국민통합 런",
+    note: "1문항 객관식 · 약 1분 컷",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform"
+  },
+  {
+    id: "cwma-20261230",
+    host: "건설근로자공제회",
+    title: "겨울철 안전수칙 낱말퀴즈",
+    prize: "메가커피 상품권 · 추첨",
+    prizeValue: 4000,
+    winners: 0,
+    deadline: "2026-12-30",
+    deadlineLabel: "12/29~30 마감",
+    announce: "2026-12-30(수) 발표",
+    category: "quiz",
+    hint: "가로: 방진망·난방기·제동장치·안전대 / 세로: 방한복·손난로·제설제·작업대",
+    note: "공식 블로그 12/29, 폼 안내 12/30 기준",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs2tgusnXUhfwzDNZXR9e_Q/viewform"
+  },
+  {
+    id: "bworld-20261231",
+    host: "SK브로드밴드 B world",
+    title: "B world 리뉴얼 기념 경품 이벤트",
+    prize: "맥북 에어 M5(1명) · 다이슨 에어랩(2명) · 네이버페이 5만(30명) · 배민 3만(73명)",
+    prizeValue: 2000000,
+    winners: 106,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027년 1월 초 발표",
+    category: "survey",
+    big: true,
+    hint: "",
+    note: "로그인 없이 이름·연락처 입력 · 총 106명 대박",
+    url: "https://www.bworld.co.kr/benefit/event/bworld-renewal-entry"
+  },
+  {
+    id: "gov-campaign-20261231",
+    host: "대한민국 정부",
+    title: "〈국가정상화 프로젝트〉 캠페인 만족도 조사",
+    prize: "장보기 1만(5명) · 문상 5천(20명) · 편의점 2천(175명)",
+    prizeValue: 10000,
+    winners: 200,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027-01-08(금) 개별 안내",
+    category: "survey",
+    hint: "",
+    note: "영상 3편 보고 설문 · 로그인 불필요",
+    url: "https://form.naver.com/response/ELzF1DEjgGU"
+  },
+  {
+    id: "namhae-20261231",
+    host: "남해군",
+    title: "레인보우전망대 새 명칭 공모",
+    prize: "남해사랑상품권 50만 원(1명) · 5만 원(9명)",
+    prizeValue: 500000,
+    winners: 10,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 17:00 마감",
+    announce: "2027년 2월 발표",
+    category: "survey",
+    big: true,
+    hint: "",
+    note: "참신한 한글·영문 명칭을 제안하는 고액 공모",
+    url: "https://form.naver.com/response/GvI8lpEMbDA"
+  },
+  {
+    id: "korail-20261231",
+    host: "코레일(한국철도공사)",
+    title: "2026년 베스트 서비스 국민투표",
+    prize: "아메리카노 기프티콘 · 500명",
+    prizeValue: 4500,
+    winners: 500,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 14:00 마감",
+    announce: "2027-01-08(금) 예정",
+    category: "survey",
+    hint: "",
+    note: "500명 대량 추첨 · 3개 고르면 끝",
+    url: "https://form.naver.com/response/1sMoU0ZbSt3"
+  },
+  {
+    id: "g20incheon-20261231",
+    host: "인천광역시 × Daum",
+    title: "2028 G20 정상회의 인천 유치 응원 서명",
+    prize: "신세계·이마트 3만 원(20명) + 메가커피(200명)",
+    prizeValue: 30000,
+    winners: 220,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 23:59 마감",
+    announce: "2027-01-08(금) 오전 11시",
+    category: "survey",
+    big: true,
+    hint: "",
+    note: "30자 이내 응원 한 줄이면 응모 완료",
+    url: "https://campaign.daum-kg.net/2028g20incheon/m/index.html"
+  },
+  {
+    id: "kepco-20261231",
+    host: "한국전력공사",
+    title: "전력을 다해 맞혀라! 전력퀴즈 2차",
+    prize: "투썸플레이스 아메리카노 · 100명",
+    prizeValue: 4500,
+    winners: 100,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027-01-07(목) 문자 발송",
+    category: "quiz",
+    hint: "② 11년 / ① 약 9분 / ③ 혁신상 5관왕",
+    note: "3문항 객관식 · 전화번호만 입력",
+    url: "https://kepcoquiz.kr/"
+  },
+  {
+    id: "kocca-game-20261231",
+    host: "한국콘텐츠진흥원(KOCCA)",
+    title: "글로벌 게임산업 트렌드 Vol.79 만족도 조사",
+    prize: "배달의민족 2만 원(20명) + LED 키캡 키링(10명)",
+    prizeValue: 20000,
+    winners: 30,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 23:59 마감",
+    announce: "개별 문자 안내",
+    category: "survey",
+    hint: "",
+    note: "이름 없이 휴대폰 번호만 입력해 응모",
+    url: "https://www.kocca.kr/global/2026_9%2B10/survey.html"
+  },
+  {
+    id: "uniplus-20261231",
+    host: "통일부 통일플러스센터",
+    title: "홈페이지 2026년도 만족도 설문조사",
+    prize: "스타벅스 아메리카노(Tall) · 50명",
+    prizeValue: 4500,
+    winners: 50,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027-01-04(월) 공지",
+    category: "survey",
+    hint: "",
+    note: "네이버폼 · 로그인 불필요",
+    url: "https://form.naver.com/response/59eD6Nhi0bG"
+  },
+  {
+    id: "suncheon-20261231",
+    host: "순천시",
+    title: "2026년 순천소식지 만족도 설문조사",
+    prize: "1만 원 모바일 기프티콘 · 50명",
+    prizeValue: 10000,
+    winners: 50,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 23:59 마감",
+    announce: "2027-01-08(금) 개별 연락",
+    category: "survey",
+    hint: "",
+    note: "타 지역민도 응답 가능 · 12문항",
+    url: "https://form.naver.com/response/KR6kMKBvSHQ"
+  },
+  {
+    id: "chest-20261231",
+    host: "사랑의열매",
+    title: "12월 웹진 이모지 퀴즈 (VOL.236)",
+    prize: "커피 기프티콘 · 5명",
+    prizeValue: 4500,
+    winners: 5,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027-01-08(금) 발표",
+    category: "quiz",
+    hint: "트리",
+    note: "단 1분 · 정답 쓰고 연락처 넣으면 끝",
+    url: "https://nanumnews.or.kr/event/event.html"
+  },
+  {
+    id: "tongsang-20261231",
+    host: "산업통상부 《월간 통상》",
+    title: "12월 퀴즈 이벤트 (Vol.175)",
+    prize: "커피 기프티콘 · 매월 10명",
+    prizeValue: 4500,
+    winners: 10,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027-01-08(금) 예정(비공식)",
+    category: "quiz",
+    hint: "가로: 탄소국경조정제도 / 세로: 탄소누출 / 객관식 ➍",
+    note: "구글폼 · 로그인 불필요",
+    url: "https://forms.gle/XLTfK7MViU1tvqmx5"
+  },
+  {
+    id: "tsmag-20261231",
+    host: "한국교통안전공단",
+    title: "《TS매거진》 2026년 하반기 만족도 조사",
+    prize: "커피 교환권 · 50명",
+    prizeValue: 4500,
+    winners: 50,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "이메일 발송",
+    category: "survey",
+    hint: "",
+    note: "미독자도 응답 가능 · 구글폼",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSesO5I65gNsFNRFlwjDeIJex6XRyUXTjP3SfHuaXVx3AmhFxA/viewform"
+  },
+  {
+    id: "klid-20270103",
+    host: "한국지역정보개발원",
+    title: "지역정보화 152호 초성퀴즈",
+    prize: "도미노피자 기프티콘 · 6명",
+    prizeValue: 30000,
+    winners: 6,
+    deadline: "2027-01-03",
+    deadlineLabel: "1/3(일) 마감",
+    announce: "당첨자 개별 연락",
+    category: "quiz",
+    hint: "에이전틱 워크플로",
+    note: "필수 5문항 · 구글폼",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSexYEPikhLbbbAys4K_UfFzZ0Aefb_NIMwJ9pQpbVC2iDSvAQ/viewform"
+  },
+  {
+    id: "gwangju-20270105",
+    host: "광주인재평생교육진흥원",
+    title: "웹진 「무돌씨의 마르지 않는 샘」 만족도 조사",
+    prize: "배민 5만 원(10명) · 올리브영 1만 원(10명) · 커피(200명)",
+    prizeValue: 50000,
+    winners: 220,
+    deadline: "2027-01-05",
+    deadlineLabel: "1/5(화) 23:30 마감",
+    announce: "2027-01-11(월) 문자 안내",
+    category: "survey",
+    big: true,
+    hint: "",
+    note: "총 220명 추첨 · 배민 5만 원권까지!",
+    url: "https://form.naver.com/response/KPHI7f3KADj"
+  },
+  {
+    id: "nodam-20270108",
+    host: "금연길라잡이",
+    title: "금연구독 PLUS 미니테스트",
+    prize: "LG 스탠바이미2(1명) · CGV 2인(10명) · GS(30명)",
+    prizeValue: 1000000,
+    winners: 41,
+    deadline: "2027-01-08",
+    deadlineLabel: "1/8(금) 마감",
+    announce: "2027-01-29(금) 발표",
+    category: "survey",
+    big: true,
+    hint: "",
+    note: "5만 원 초과 경품은 제세공과금 22% 별도",
+    url: "https://nodam.kr/plus/"
+  },
+  {
+    id: "soudal-20270108",
+    host: "수달코리아",
+    title: "멀티 스프레이 출시 기념 퀴즈",
+    prize: "스타벅스 5만 원(3명) · 3만 원(5명) + 제품(100명)",
+    prizeValue: 50000,
+    winners: 108,
+    deadline: "2027-01-08",
+    deadlineLabel: "1/8(금) 23:30 마감",
+    announce: "당첨자 개별 안내",
+    category: "quiz",
+    big: true,
+    hint: "멀티 스프레이",
+    note: "1문항 퀴즈 + 사용할 장소 한 줄",
+    url: "https://form.naver.com/response/APdqZKtiNhC"
+  },
+  {
+    id: "programmers-20270110",
+    host: "프로그래머스",
+    title: "AI 캠퍼스 오픈 이벤트",
+    prize: "배민 5만 원(3명) · 투썸 아메리카노(10명) · 전원 가이드",
+    prizeValue: 50000,
+    winners: 13,
+    deadline: "2027-01-10",
+    deadlineLabel: "1/10(일) 마감",
+    announce: "당첨자 개별 안내",
+    category: "survey",
+    big: true,
+    hint: "",
+    note: "구글폼 1분 설문 · 마케팅 비동의 가능",
+    url: "https://forms.gle/V5ioHKCP2ZjtudUG6"
+  },
+  {
+    id: "i815-20270122",
+    host: "독립기념관",
+    title: "웹진 Vol.442 겨울호 타임라인 퀴즈",
+    prize: "커피 기프티콘 · 10명",
+    prizeValue: 4500,
+    winners: 10,
+    deadline: "2027-01-22",
+    deadlineLabel: "1/22(금) 23:30 마감",
+    announce: "2027-01-25(월) 선정",
+    category: "quiz",
+    hint: "② - ③ - ①",
+    note: "1문항 객관식 · 네이버폼",
+    url: "https://form.naver.com/response/JF5JNqldAvq"
+  }
+];
+
+const KEY_PREFIX = "ddh_done_";
+const gridEl = document.getElementById("ticket-grid");
+const searchEl = document.getElementById("search-input");
+const sortEl = document.getElementById("sort-select");
+const chipsEl = document.getElementById("filter-chips");
+
+let currentFilter = "all";
+const revealedHints = new Set();
+
+function isDone(id) {
+  try { return localStorage.getItem(KEY_PREFIX + id) === "1"; }
+  catch (e) { return false; }
+}
+
+function toggleDone(id) {
+  const next = !isDone(id);
+  try {
+    if (next) localStorage.setItem(KEY_PREFIX + id, "1");
+    else localStorage.removeItem(KEY_PREFIX + id);
+  } catch (e) {}
+  render();
+}
+
+function daysLeft(deadlineStr) {
+  const now = new Date();
+  const kst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+  kst.setHours(0, 0, 0, 0);
+  const target = new Date(deadlineStr + "T00:00:00+09:00");
+  target.setHours(0, 0, 0, 0);
+  return Math.round((target - kst) / 86400000);
+}
+
+function ddayText(d) {
+  if (d < 0) return "종료";
+  if (d === 0) return "D-DAY";
+  return "D-" + d;
+}
+
+function updateStats() {
+  const totalWinners = EVENTS.reduce((s, ev) => s + ev.winners, 0);
+  const doneCount = EVENTS.filter(ev => isDone(ev.id)).length;
+  document.getElementById("stat-total").textContent = EVENTS.length + "건";
+  document.getElementById("stat-winners").textContent = totalWinners.toLocaleString() + "명+";
+  document.getElementById("stat-done").textContent = doneCount + "건";
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function render() {
+  updateStats();
+  const q = searchEl.value.trim().toLowerCase();
+  const sort = sortEl.value;
+
+  let list = EVENTS.filter(ev => {
+    const d = daysLeft(ev.deadline);
+    if (currentFilter === "soon" && d > 2) return false;
+    if (currentFilter === "big" && !ev.big && ev.prizeValue < 30000) return false;
+    if (currentFilter === "quiz" && ev.category !== "quiz") return false;
+    if (currentFilter === "survey" && ev.category !== "survey") return false;
+    if (currentFilter === "todo" && isDone(ev.id)) return false;
+    if (q) {
+      const hay = (ev.host + " " + ev.title + " " + ev.prize + " " + ev.note).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sort === "deadline") {
+    list.sort((a, b) => a.deadline.localeCompare(b.deadline) || b.prizeValue - a.prizeValue);
+  } else if (sort === "prize") {
+    list.sort((a, b) => b.prizeValue - a.prizeValue || a.deadline.localeCompare(b.deadline));
+  } else if (sort === "winners") {
+    list.sort((a, b) => b.winners - a.winners || a.deadline.localeCompare(b.deadline));
+  }
+
+  if (!list.length) {
+    gridEl.innerHTML = '<div class="empty">조건에 맞는 경품이 없어요. 필터나 검색어를 바꿔 보세요!</div>';
+    return;
+  }
+
+  gridEl.innerHTML = list.map(ev => {
+    const d = daysLeft(ev.deadline);
+    const done = isDone(ev.id);
+    const urgent = d <= 1;
+    const hintShown = revealedHints.has(ev.id);
+    const hintBlock = ev.hint
+      ? (hintShown
+          ? `<div class="hint-box">정답 힌트: ${escapeHtml(ev.hint)}</div>`
+          : `<button class="hint-btn" type="button" data-hint="${escapeHtml(ev.id)}">정답 힌트 보기</button>`)
+      : "";
+
+    return `
+      <article class="ticket${done ? " is-done" : ""}">
+        <span class="stamp-mark">응모완료</span>
+        <div class="ticket-body">
+          <div class="ticket-meta">
+            <span class="dday${urgent ? " urgent" : ""}">${ddayText(d)}</span>
+            <div class="tags">
+              <span class="tag">노로그인</span>
+              ${ev.big || ev.prizeValue >= 30000 ? '<span class="tag big">고액</span>' : ""}
+              ${ev.category === "quiz" ? '<span class="tag">퀴즈</span>' : '<span class="tag">설문</span>'}
+            </div>
+          </div>
+          <div class="ticket-host">${escapeHtml(ev.host)}</div>
+          <h2 class="ticket-title">${escapeHtml(ev.title)}</h2>
+          <div class="ticket-prize">${escapeHtml(ev.prize)}</div>
+          <div class="ticket-sub">${escapeHtml(ev.deadlineLabel)} · 발표 ${escapeHtml(ev.announce)}<br>${escapeHtml(ev.note)}</div>
+          ${hintBlock}
+        </div>
+        <div class="perf"><span class="notch-l"></span></div>
+        <div class="ticket-foot">
+          <a class="btn-go" href="${escapeHtml(ev.url)}" target="_blank" rel="noopener noreferrer">응모하러 가기</a>
+          <button class="btn-check" type="button" data-toggle="${escapeHtml(ev.id)}">${done ? "완료 취소" : "응모 체크"}</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+gridEl.addEventListener("click", (e) => {
+  const hintBtn = e.target.closest("[data-hint]");
+  if (hintBtn) {
+    revealedHints.add(hintBtn.dataset.hint);
+    render();
+    return;
+  }
+  const toggleBtn = e.target.closest("[data-toggle]");
+  if (toggleBtn) {
+    toggleDone(toggleBtn.dataset.toggle);
+  }
+});
+
+chipsEl.addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  currentFilter = btn.dataset.filter;
+  chipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
+  render();
+});
+
+searchEl.addEventListener("input", render);
+sortEl.addEventListener("change", render);
+
+render();
+</script>
+</body>
+</html>
