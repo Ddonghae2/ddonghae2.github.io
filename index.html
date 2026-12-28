@@ -48,6 +48,11 @@
   --ok-bg: #f1e6ff;
   --warn: #b45309;
   --warn-bg: #fef3c7;
+  --honey-bg: #fff3c4;
+  --honey-ink: #7a4a00;
+  --honey-line: #f2c94c;
+  --honey-star: #f59e0b;
+  --honey-off: #d9c9a3;
   --chip-bg: rgba(255, 253, 245, 0.14);
   --chip-ink: #fffdf5;
   --chip-active-bg: #facc15;
@@ -74,6 +79,11 @@
     --ok-bg: #2e1a63;
     --warn: #fcd34d;
     --warn-bg: #453109;
+    --honey-bg: #453109;
+    --honey-ink: #fcd34d;
+    --honey-line: #8a6a1a;
+    --honey-star: #fbbf24;
+    --honey-off: #7a6530;
     --chip-bg: rgba(255, 255, 255, 0.1);
     --chip-ink: #f7f0ff;
     --chip-active-bg: #fde047;
@@ -757,6 +767,261 @@ body::after {
   font-size: 13.5px;
   text-decoration: none;
 }
+
+/* ── 🍯 꿀통 지수 (별점 배지) ── */
+.ticket-host-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.honey-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--honey-bg);
+  color: var(--honey-ink);
+  border: 1.5px solid var(--honey-line);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.honey-stars {
+  color: var(--honey-star);
+  letter-spacing: -1px;
+  font-size: 12.5px;
+}
+.honey-stars .off { color: var(--honey-off); }
+
+.honey-guide {
+  margin: 12px 2px 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #d9c8f7;
+}
+.honey-guide strong { color: #ffe58a; }
+
+/* ── 🍀 오늘의 경품 궁합 · 당첨 기운 뽑기 ── */
+.luck-box {
+  margin-top: 16px;
+  position: relative;
+  overflow: hidden;
+  padding: 14px 16px 15px;
+  border-radius: 18px;
+  border: 2px solid rgba(250, 204, 21, 0.78);
+  background:
+    radial-gradient(420px 130px at 0% 0%, rgba(244, 114, 182, 0.30), transparent 70%),
+    radial-gradient(360px 130px at 100% 100%, rgba(250, 204, 21, 0.20), transparent 70%),
+    linear-gradient(150deg, #1a0a45 0%, #2a1063 46%, #3c1677 72%, #190840 100%);
+  box-shadow:
+    0 0 0 1px rgba(251, 113, 133, 0.45),
+    0 0 22px rgba(236, 72, 153, 0.32),
+    0 0 40px rgba(250, 204, 21, 0.14),
+    0 8px 20px rgba(5, 2, 18, 0.45);
+  color: #fff7e6;
+}
+
+.luck-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+
+.luck-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 18px;
+  color: #ffe58a;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 16px rgba(250, 204, 21, 0.40);
+}
+
+.luck-note {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #cdbcf0;
+}
+
+.luck-tabs {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.luck-tab {
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(250, 204, 21, 0.48);
+  background: rgba(255, 255, 255, 0.10);
+  color: #fff7e6;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+}
+.luck-tab:active { transform: scale(0.96); }
+.luck-tab.active {
+  background: linear-gradient(135deg, #fde047 0%, #facc15 45%, #fb7185 100%);
+  color: #2a1063;
+  border-color: transparent;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.50);
+}
+
+.luck-result {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.luck-empty {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px dashed rgba(250, 204, 21, 0.38);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e5d8ff;
+}
+
+.luck-score {
+  flex: 1 1 220px;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(250, 204, 21, 0.38);
+  border-radius: 14px;
+  padding: 10px 12px 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.luck-percent {
+  font-size: 13px;
+  font-weight: 700;
+  color: #d9c8f7;
+  line-height: 1.3;
+}
+.luck-percent strong {
+  font-family: "Barlow Condensed", "Jua", sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffe066;
+  text-shadow: 0 0 16px rgba(250, 204, 21, 0.55);
+  margin-left: 2px;
+}
+
+.luck-msg {
+  margin-top: 3px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fff7e6;
+  line-height: 1.4;
+}
+
+.luck-bar {
+  margin-top: 8px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.luck-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fb7185 0%, #f472b6 35%, #facc15 100%);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.65);
+  transition: width 0.45s ease;
+}
+
+.luck-date {
+  margin-top: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #b8a4dd;
+}
+
+.luck-pick {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 13px 11px;
+  border-radius: 14px;
+  border: 2px solid rgba(250, 204, 21, 0.85);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 4px 0 rgba(10, 4, 30, 0.35), 0 0 18px rgba(250, 204, 21, 0.16);
+  transition: transform 0.1s ease;
+}
+.luck-pick:active { transform: scale(0.985); }
+
+.luck-pick-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--warn);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.luck-pick-label .honey-stars { font-size: 12px; }
+.luck-pick-host { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+.luck-pick-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.luck-pick-prize { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+.luck-pick-foot {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.luck-pick-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.luck-pick-go {
+  flex: 0 0 auto;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.luck-pick-none {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
 </style>
 </head>
 <body>
@@ -805,6 +1070,20 @@ body::after {
     </div>
   </header>
 
+  <section class="luck-box" id="luck-box" aria-label="오늘의 경품 궁합 · 당첨 기운 뽑기">
+    <div class="luck-head">
+      <div class="luck-title">🍀 오늘의 경품 궁합 · 당첨 기운 뽑기</div>
+      <div class="luck-note">재미로 보는 오늘의 기운이에요! (저장·수집 0건)</div>
+    </div>
+    <div class="luck-tabs" role="tablist" aria-label="경품 종류 선택">
+      <button class="luck-tab" type="button" role="tab" aria-selected="false" data-luck="coffee">☕ 커피</button>
+      <button class="luck-tab" type="button" role="tab" aria-selected="false" data-luck="cash">💰 현금·상품권</button>
+      <button class="luck-tab" type="button" role="tab" aria-selected="false" data-luck="tech">📱 전자기기</button>
+      <button class="luck-tab" type="button" role="tab" aria-selected="false" data-luck="snack">🍗 간식·치킨</button>
+    </div>
+    <div class="luck-result" id="luck-result" aria-live="polite"></div>
+  </section>
+
   <section class="controls" aria-label="검색과 필터">
     <div class="search-row">
       <input id="search-input" class="search-input" type="search" placeholder="기관명·경품 검색 (예: 네이버페이, 커피, 상품권)" aria-label="경품 검색">
@@ -823,6 +1102,8 @@ body::after {
       <button class="chip" data-filter="todo" type="button">안 한 것만</button>
     </div>
   </section>
+
+  <p class="honey-guide">🍯 <strong>꿀통 지수</strong>는 <strong>당첨 인원</strong>이 많고 <strong>참여가 간단</strong>할수록 별이 많아요 — ★5: 100명+ / ★4: 30~99명 / ★3: 10~29명 / ★2 이하: 소수 추첨·장문·선착순 (별점에 마우스를 올리면 안내)</p>
 
   <main class="ticket-grid" id="ticket-grid" aria-live="polite"></main>
 
@@ -1272,6 +1553,135 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+/* ── 🍯 꿀통 지수: 당첨 인원 + 참여 난이도 기반 별점 (1~5) ── */
+function honeyScore(ev) {
+  const text = (ev.title + " " + ev.prize + " " + ev.note).toLowerCase();
+  const w = ev.winners || 0;
+  let score;
+  if (!w) score = 3;               // 추첨 인원 미표기 → 중간값
+  else if (w >= 100) score = 5;
+  else if (w >= 30) score = 4;
+  else if (w >= 10) score = 3;
+  else if (w >= 3) score = 2;
+  else score = 1;
+  if (text.includes("선착순")) score -= 1;                                                             // 속도 경쟁
+  if (text.includes("영상 3편") || text.includes("12문항") || text.includes("공모")) score -= 1;        // 장문·번거로움
+  if (ev.category === "quiz" && (text.includes("1문항") || text.includes("1분"))) score += 1;           // 1분 컷 퀴즈 보너스
+  return Math.max(1, Math.min(5, score));
+}
+
+function starsHtml(n) {
+  return `<span class="honey-stars" aria-label="5점 만점에 ${n}점">${"★".repeat(n)}<span class="off">${"☆".repeat(5 - n)}</span></span>`;
+}
+
+/* ── 🍀 오늘의 경품 궁합 · 당첨 기운 뽑기 (순수 클라이언트 계산, 저장 없음) ── */
+const LUCK_CATS = [
+  { key: "coffee", label: "☕ 커피", re: /커피|아메리카노|스타벅스|투썸|메가커피/g },
+  { key: "snack",  label: "🍗 간식·치킨", re: /피자|치킨|간식|버거/g },
+  { key: "tech",   label: "📱 전자기기", re: /맥북|다이슨|에어랩|스탠바이미|LED|키캡|키링/g },
+  { key: "cash",   label: "💰 현금·상품권", re: /네이버페이|상품권|배달의민족|배민|GS25|다이소|신세계|이마트|올리브영|장보기|문상|편의점|기프티콘/g }
+];
+
+function luckCategoryOf(ev) {
+  const text = ev.title + " " + ev.prize + " " + ev.host;
+  let best = "cash", bestCount = 0;
+  for (const c of LUCK_CATS) {
+    const m = text.match(c.re);
+    const n = m ? m.length : 0;
+    if (n > bestCount) { bestCount = n; best = c.key; }
+  }
+  return best;
+}
+
+function kstNow() {
+  return new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+}
+
+function dateKeyKst() {
+  const k = kstNow();
+  return k.getFullYear() + "-" + String(k.getMonth() + 1).padStart(2, "0") + "-" + String(k.getDate()).padStart(2, "0");
+}
+
+function hashStr(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function luckPercent(catKey) {
+  return 62 + (hashStr(dateKeyKst() + "|" + catKey) % 38); // 62~99%
+}
+
+function luckMessage(pct) {
+  if (pct >= 90) return "오늘은 당첨 운이 활짝 열렸어요! 🍀 지금 바로 도전해 보세요!";
+  if (pct >= 80) return "기운이 아주 좋아요! ✨ 마음에 드는 경품 하나 골라 응모!";
+  if (pct >= 70) return "괜찮은 날이에요! 🌟 가볍게 한 번 도전해 볼까요?";
+  return "오늘은 기운을 모으는 날! 💫 내일 다시 뽑아 보세요.";
+}
+
+function luckPick(catKey) {
+  const open = EVENTS.filter(ev => daysLeft(ev.deadline) >= 0 && luckCategoryOf(ev) === catKey);
+  if (!open.length) return null;
+  open.sort((a, b) => honeyScore(b) - honeyScore(a) || b.prizeValue - a.prizeValue || b.winners - a.winners);
+  return open[0];
+}
+
+let luckCurrent = null;
+const luckBox = document.getElementById("luck-box");
+
+function renderLuck() {
+  if (!luckBox) return;
+  luckBox.querySelectorAll(".luck-tab").forEach(t => {
+    const on = t.dataset.luck === luckCurrent;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  const outEl = document.getElementById("luck-result");
+  if (!luckCurrent) {
+    outEl.innerHTML = '<div class="luck-empty">위에서 오늘의 경품 종류를 하나 골라 보세요! ✨ 오늘의 당첨 기운과 찰떡인 진행 중 경품을 찾아 드려요.</div>';
+    return;
+  }
+  const cat = LUCK_CATS.find(c => c.key === luckCurrent);
+  const pct = luckPercent(luckCurrent);
+  const pick = luckPick(luckCurrent);
+  const k = kstNow();
+  const weekday = ["일", "월", "화", "수", "목", "금", "토"][k.getDay()];
+  const dateLabel = (k.getMonth() + 1) + "월 " + k.getDate() + "일(" + weekday + ") 기준";
+
+  const pickHtml = pick
+    ? `<a class="luck-pick" href="${escapeHtml(pick.url)}" target="_blank" rel="noopener noreferrer">
+         <span class="luck-pick-label">🍀 오늘의 추천 경품 · 꿀통 지수 ${starsHtml(honeyScore(pick))}</span>
+         <span class="luck-pick-host">${escapeHtml(pick.host)}</span>
+         <span class="luck-pick-title">${escapeHtml(pick.title)}</span>
+         <span class="luck-pick-prize">${escapeHtml(pick.prize)} · ${escapeHtml(pick.deadlineLabel)}</span>
+         <span class="luck-pick-foot">
+           <span class="luck-pick-sub">${escapeHtml(pick.note)}</span>
+           <span class="luck-pick-go">바로가기 →</span>
+         </span>
+       </a>`
+    : '<div class="luck-pick luck-pick-none">지금은 이 종류의 진행 중 경품이 없어요. 다른 종류를 골라 보세요!</div>';
+
+  outEl.innerHTML = `
+    <div class="luck-score">
+      <div class="luck-percent">${cat.label} 오늘의 당첨 기운 <strong>${pct}%</strong> ✨</div>
+      <div class="luck-msg">${luckMessage(pct)}</div>
+      <div class="luck-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+      <div class="luck-date">${dateLabel} · 재미로 보는 오늘의 기운이에요! (개인정보 저장 없음)</div>
+    </div>
+    ${pickHtml}`;
+}
+
+luckBox.addEventListener("click", (e) => {
+  const tab = e.target.closest(".luck-tab");
+  if (!tab) return;
+  luckCurrent = tab.dataset.luck;
+  renderLuck();
+});
+renderLuck();
+
 function render() {
   updateStats();
   const q = searchEl.value.trim().toLowerCase();
@@ -1327,7 +1737,10 @@ function render() {
               ${ev.category === "quiz" ? '<span class="tag">퀴즈</span>' : '<span class="tag">설문</span>'}
             </div>
           </div>
-          <div class="ticket-host">${escapeHtml(ev.host)}</div>
+          <div class="ticket-host-row">
+            <div class="ticket-host">${escapeHtml(ev.host)}</div>
+            <span class="honey-badge" title="꿀통 지수 ${honeyScore(ev)}점(5점 만점): 당첨 인원이 많고 참여가 간단할수록 별이 많아요">🍯 꿀통 지수 ${starsHtml(honeyScore(ev))}</span>
+          </div>
           <h2 class="ticket-title">${escapeHtml(ev.title)}</h2>
           <div class="ticket-prize">${escapeHtml(ev.prize)}</div>
           <div class="ticket-sub">${escapeHtml(ev.deadlineLabel)} · 발표 ${escapeHtml(ev.announce)}<br>${escapeHtml(ev.note)}</div>
