@@ -23,8 +23,8 @@
 <meta name="theme-color" content="#1a0a3f">
 <style>
 /*
-  테마: 블링블링 미드나잇 스파클 (2026-12-28 갱신)
-  - 바탕: 딥 로열 네이비·미드나잇 퍼플 → 핑크·골드 글로시 그라데이션 + 반짝이는 별빛/스파클 애니메이션
+  테마: 블링블링 미드나잇 스파클 + 스타워즈 별빛 워프 (2026-12-28 갱신)
+  - 바탕: 딥 스페이스 방사형 그라데이션(#140933 → #050311) + <canvas id="starfield"> 반짝이는 별빛/워프/유성
   - 상단 간판: 딥 퍼플-미드나잇 유리판 + 골드/핑크 글로우 테두리
   - 티켓 카드: 깨끗한 아이보리 + 골드/로즈골드 테두리 + 은은한 광택 스침
   - 포인트: 골드(#facc15)·로즈(#f472b6)·바이올렛(#7c3aed)
@@ -104,102 +104,33 @@ html, body {
   overflow-x: hidden;
 }
 
-html { background-color: #12072e; }
+html { background-color: #050311; }
 
-/* 블링블링 밤하늘 바탕: 딥 미드나잇 퍼플 → 핑크·골드 글로시 그라데이션 */
+/* 스타워즈 별빛 우주 바탕: 딥 스페이스 방사형 그라데이션(#140933 → #050311) + 은은한 성운 글로우 */
 body {
   position: relative;
-  background-color: #12072e;
+  background-color: #050311;
   background-image:
-    radial-gradient(1200px 720px at 8% -10%, rgba(244, 114, 182, 0.42), transparent 62%),
-    radial-gradient(900px 620px at 96% 2%, rgba(250, 204, 21, 0.24), transparent 60%),
-    radial-gradient(900px 620px at 100% 55%, rgba(251, 113, 133, 0.22), transparent 64%),
-    radial-gradient(1100px 760px at 50% 112%, rgba(124, 58, 237, 0.52), transparent 66%),
-    radial-gradient(800px 600px at 18% 100%, rgba(192, 132, 252, 0.30), transparent 66%),
-    linear-gradient(160deg, #05021a 0%, #140838 22%, #2a1063 48%, #3a1476 68%, #210c52 86%, #090420 100%);
+    radial-gradient(900px 620px at 12% 6%, rgba(124, 58, 237, 0.30), transparent 64%),
+    radial-gradient(820px 560px at 90% 12%, rgba(236, 72, 153, 0.16), transparent 66%),
+    radial-gradient(900px 640px at 50% 108%, rgba(76, 29, 149, 0.42), transparent 68%),
+    radial-gradient(1100px 820px at 50% 44%, #140933 0%, #0b0524 44%, #050311 78%);
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
-/* 반짝이는 별빛·스파클 레이어 (pointer-events: none) */
-body::before,
-body::after {
-  content: "";
+/* 스타워즈 별빛 워프 캔버스 (pointer-events: none) */
+#starfield {
   position: fixed;
-  inset: -4%;
-  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
-  will-change: opacity, transform;
-}
-
-/* 작은 별가루 — 잔잔하게 반짝임 */
-body::before {
-  background-image:
-    radial-gradient(1.6px 1.6px at 24px 34px, rgba(255, 255, 255, 0.95) 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 118px 84px, rgba(255, 236, 179, 0.90) 50%, transparent 51%),
-    radial-gradient(1.8px 1.8px at 196px 152px, rgba(253, 230, 255, 0.85) 50%, transparent 51%),
-    radial-gradient(1.3px 1.3px at 68px 206px, rgba(255, 255, 255, 0.80) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 256px 44px, rgba(255, 214, 245, 0.85) 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 286px 232px, rgba(255, 245, 200, 0.80) 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 44px 138px, rgba(220, 200, 255, 0.85) 50%, transparent 51%),
-    radial-gradient(1.7px 1.7px at 164px 268px, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
-    radial-gradient(1.3px 1.3px at 92px 26px, rgba(255, 230, 190, 0.85) 50%, transparent 51%),
-    radial-gradient(1.6px 1.6px at 232px 118px, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 302px 168px, rgba(230, 215, 255, 0.85) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 142px 200px, rgba(255, 240, 170, 0.80) 50%, transparent 51%);
-  background-size: 340px 300px;
-  animation: twinkle 4.2s ease-in-out infinite alternate;
-}
-
-/* 반짝임이 큰 별 + 네 갈래 스파클 긴트 — 천천히 반짝이며 살짝 떠오름 */
-body::after {
-  background-image:
-    radial-gradient(ellipse 18px 1.6px at 8% 14%, rgba(255, 255, 255, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 1.6px 18px at 8% 14%, rgba(255, 255, 255, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 5px 5px at 8% 14%, #ffffff 0 22%, rgba(250, 204, 21, 0.55) 55%, transparent 78%),
-    radial-gradient(ellipse 24px 2px at 88% 10%, rgba(255, 244, 214, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 2px 24px at 88% 10%, rgba(255, 244, 214, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 6px 6px at 88% 10%, #ffffff 0 22%, rgba(244, 114, 182, 0.55) 55%, transparent 78%),
-    radial-gradient(ellipse 15px 1.4px at 90% 44%, rgba(255, 232, 246, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 1.4px 15px at 90% 44%, rgba(255, 232, 246, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 4.5px 4.5px at 90% 44%, #ffffff 0 22%, rgba(192, 132, 252, 0.55) 55%, transparent 78%),
-    radial-gradient(ellipse 20px 1.8px at 14% 52%, rgba(255, 248, 220, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 1.8px 20px at 14% 52%, rgba(255, 248, 220, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 5.5px 5.5px at 14% 52%, #ffffff 0 22%, rgba(250, 204, 21, 0.55) 55%, transparent 78%),
-    radial-gradient(ellipse 26px 2px at 6% 82%, rgba(255, 240, 250, 0.9) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 2px 26px at 6% 82%, rgba(255, 240, 250, 0.9) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 6px 6px at 6% 82%, #ffffff 0 22%, rgba(244, 114, 182, 0.5) 55%, transparent 78%),
-    radial-gradient(ellipse 18px 1.6px at 86% 78%, rgba(255, 244, 214, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 1.6px 18px at 86% 78%, rgba(255, 244, 214, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 5px 5px at 86% 78%, #ffffff 0 22%, rgba(250, 204, 21, 0.5) 55%, transparent 78%),
-    radial-gradient(ellipse 22px 1.8px at 52% 96%, rgba(255, 240, 250, 0.9) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 1.8px 22px at 52% 96%, rgba(255, 240, 250, 0.9) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 5px 5px at 52% 96%, #ffffff 0 22%, rgba(192, 132, 252, 0.5) 55%, transparent 78%),
-    radial-gradient(2.6px 2.6px at 38% 36%, rgba(255, 255, 255, 0.9) 30%, rgba(253, 224, 71, 0.5) 55%, transparent 72%),
-    radial-gradient(2.2px 2.2px at 66% 46%, rgba(255, 250, 220, 0.9) 30%, rgba(250, 204, 21, 0.45) 60%, transparent 72%),
-    radial-gradient(2.8px 2.8px at 92% 56%, rgba(255, 255, 255, 0.9) 25%, rgba(192, 132, 252, 0.5) 58%, transparent 72%),
-    radial-gradient(2.2px 2.2px at 8% 58%, rgba(255, 255, 255, 0.9) 30%, rgba(244, 114, 182, 0.45) 60%, transparent 72%),
-    radial-gradient(2.4px 2.4px at 44% 92%, rgba(255, 255, 255, 0.85) 30%, rgba(253, 224, 71, 0.45) 58%, transparent 72%);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  animation: sparkleDrift 6.5s ease-in-out infinite alternate;
-  animation-delay: -2.4s;
-}
-
-@keyframes twinkle {
-  0% { opacity: 0.35; }
-  50% { opacity: 1; }
-  100% { opacity: 0.5; }
-}
-
-@keyframes sparkleDrift {
-  0% { opacity: 0.45; transform: translate3d(0, 6px, 0) scale(1); }
-  50% { opacity: 1; transform: translate3d(0, -6px, 0) scale(1.015); }
-  100% { opacity: 0.6; transform: translate3d(0, 2px, 0) scale(1); }
+  pointer-events: none;
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after { animation: none; }
   .ticket::before { animation: none; }
 }
 
@@ -1025,6 +956,7 @@ body::after {
 </style>
 </head>
 <body>
+<canvas id="starfield" aria-hidden="true"></canvas>
 <div class="wrap">
   <header class="signboard">
     <div class="visitor-row" aria-label="방문자 수">
@@ -1781,6 +1713,353 @@ searchEl.addEventListener("input", render);
 sortEl.addEventListener("change", render);
 
 render();
+</script>
+<script>
+/* ── 스타워즈 별빛 필드 ──
+   · 깊은 우주 위에서 별들이 개별적으로 0.05 ↔ 1.0 반짝임
+   · 중심에서 바깥으로 아주 천천히 다가오는 원근감 워프 드리프트
+   · 밝은 별은 4갈래 십자 광채 + 은은한 글로우 (화이트·연골드·연하늘·연핑크)
+   · 가끔 유성 한 개가 스쳐 지나감 (4~7초 간격)
+   · prefers-reduced-motion: reduce → 움직임 없이 정적 별자리만 */
+(function () {
+  "use strict";
+  var canvas = document.getElementById("starfield");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var reduceMotion = !!(mq && mq.matches);
+
+  // 별빛 팔레트: 화이트 · 연골드 · 연하늘 · 연핑크
+  var PALETTE = [
+    [255, 255, 255],
+    [255, 233, 176],
+    [191, 227, 255],
+    [255, 201, 227]
+  ];
+
+  var W = 0, H = 0, DPR = 1, cx = 0, cy = 0, maxR = 0;
+  var stars = [];
+  var glowSprites = [];
+  var flareSprites = [];
+  var meteor = null;
+  var nextMeteorAt = 4.5;
+  var elapsed = 0;
+  var lastTime = 0;
+  var rafId = 0;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function nowMs() {
+    return (window.performance && performance.now) ? performance.now() : Date.now();
+  }
+
+  function makeGlowSprite(rgb) {
+    var s = 64;
+    var c = document.createElement("canvas");
+    c.width = c.height = s;
+    var g = c.getContext("2d");
+    var m = s / 2;
+    var grd = g.createRadialGradient(m, m, 0, m, m, m);
+    grd.addColorStop(0, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.95)");
+    grd.addColorStop(0.24, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.55)");
+    grd.addColorStop(0.55, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.14)");
+    grd.addColorStop(1, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0)");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, s, s);
+    return c;
+  }
+
+  function makeFlareSprite(rgb) {
+    var s = 128;
+    var c = document.createElement("canvas");
+    c.width = c.height = s;
+    var g = c.getContext("2d");
+    var m = s / 2;
+
+    // 은은한 글로우
+    var grd = g.createRadialGradient(m, m, 0, m, m, m);
+    grd.addColorStop(0, "rgba(255,255,255,0.95)");
+    grd.addColorStop(0.07, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.82)");
+    grd.addColorStop(0.26, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.26)");
+    grd.addColorStop(0.6, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.06)");
+    grd.addColorStop(1, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0)");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, s, s);
+
+    // 4갈래 십자 광채 (가로·세로) + 짧은 대각 보조 광선
+    g.globalCompositeOperation = "lighter";
+    function ray(dx, dy, halfW) {
+      var lg = g.createLinearGradient(m, m, m + dx * m * 0.96, m + dy * m * 0.96);
+      lg.addColorStop(0, "rgba(255,255,255,0.98)");
+      lg.addColorStop(0.22, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.62)");
+      lg.addColorStop(0.62, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.16)");
+      lg.addColorStop(1, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0)");
+      g.fillStyle = lg;
+      g.beginPath();
+      g.moveTo(m - dy * halfW, m + dx * halfW);
+      g.lineTo(m + dx * m * 0.96, m + dy * m * 0.96);
+      g.lineTo(m + dy * halfW, m - dx * halfW);
+      g.closePath();
+      g.fill();
+    }
+    ray(1, 0, 2.4);
+    ray(-1, 0, 2.4);
+    ray(0, 1, 2.4);
+    ray(0, -1, 2.4);
+    ray(0.62, 0.62, 1.2);
+    ray(-0.62, -0.62, 1.2);
+    ray(0.62, -0.62, 1.2);
+    ray(-0.62, 0.62, 1.2);
+    return c;
+  }
+
+  function spawnStar(initial) {
+    var colorIdx = Math.random() < 0.42 ? 0 : Math.floor(Math.random() * PALETTE.length);
+    var angle, r;
+    if (initial) {
+      // 첫 화면은 사각 화면 전체에 고르게 별을 깔아 둔다
+      var dx = (Math.random() * 2 - 1) * W / 2;
+      var dy = (Math.random() * 2 - 1) * H / 2;
+      angle = Math.atan2(dy, dx);
+      r = Math.sqrt(dx * dx + dy * dy) / maxR;
+    } else {
+      angle = rand(0, Math.PI * 2);
+      r = rand(0.012, 0.06);
+    }
+    return {
+      angle: angle,
+      r: r,
+      drift: rand(0.0065, 0.0105),   // 중심 근처 기본 드리프트
+      accel: rand(0.017, 0.026),     // 멀어질수록 빨라지는 정도(원근감)
+      spin: rand(-0.02, 0.02),       // 아주 약한 회전
+      size: rand(0.65, 1.55),        // 기본 크기(px)
+      bright: Math.random() < 0.15,  // 밝은 별: 4갈래 십자 광채
+      color: colorIdx,
+      phase: rand(0, Math.PI * 2),
+      omega: rand(0.65, 2.7),        // 반짝임 속도(rad/s)
+      sharp: rand(1.4, 2.7),         // 0.05↔1.0 깜빡임을 뚜렷하게
+      fade: rand(0.78, 1)
+    };
+  }
+
+  function starCount() {
+    if (W < 700) return 110;
+    var n = Math.round((W * H) / 7500);
+    return Math.max(160, Math.min(260, n));
+  }
+
+  function buildStars() {
+    stars = [];
+    var n = starCount();
+    for (var i = 0; i < n; i++) stars.push(spawnStar(true));
+  }
+
+  function drawStar(s, move, dt) {
+    if (move) {
+      s.r += (s.drift + s.r * s.accel) * dt;
+      s.angle += s.spin * dt;
+    }
+    var rr = s.r * maxR;
+    var px = cx + Math.cos(s.angle) * rr;
+    var py = cy + Math.sin(s.angle) * rr;
+    var out = px < -48 || px > W + 48 || py < -48 || py > H + 48 || s.r > 1.12;
+    if (out) return move ? spawnStar(false) : null;
+
+    var near = Math.min(1, s.r / 0.92);
+    var tw = Math.pow(0.5 + 0.5 * Math.sin(s.phase + elapsed * s.omega), s.sharp);
+    var alpha = (0.05 + 0.95 * tw) * (0.34 + 0.66 * near) * s.fade;
+    if (alpha < 0.012) return s;
+    if (alpha > 1) alpha = 1;
+
+    if (s.bright) {
+      var core = 1.0 + 3.1 * Math.pow(near, 1.35);
+      var gs = core * 10.5;
+      ctx.globalAlpha = alpha * 0.88;
+      ctx.drawImage(glowSprites[s.color], px - gs / 2, py - gs / 2, gs, gs);
+      var fs = core * 10.5;
+      ctx.globalAlpha = alpha * (0.5 + 0.5 * tw);
+      ctx.drawImage(flareSprites[s.color], px - fs / 2, py - fs / 2, fs, fs);
+      ctx.globalAlpha = Math.min(1, alpha * 1.05);
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(px, py, core * 0.52, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      var sz = s.size * (0.5 + 2.0 * Math.pow(near, 1.45));
+      var rgb = PALETTE[s.color];
+      if (near > 0.5) {
+        var g2 = sz * 5.5;
+        ctx.globalAlpha = alpha * 0.32;
+        ctx.drawImage(glowSprites[s.color], px - g2 / 2, py - g2 / 2, g2, g2);
+      }
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = "rgb(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ")";
+      ctx.beginPath();
+      ctx.arc(px, py, sz, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    return s;
+  }
+
+  function spawnMeteor() {
+    var fromLeft = Math.random() < 0.65;
+    var ang = rand(0.14 * Math.PI, 0.32 * Math.PI);
+    var speed = rand(620, 920);
+    var dirX = fromLeft ? Math.cos(ang) : -Math.cos(ang);
+    var dirY = Math.sin(ang);
+    var sx = fromLeft ? rand(-0.08 * W, W * 0.5) : rand(W * 0.5, W * 1.08);
+    var sy = rand(-0.06 * H, H * 0.34);
+    meteor = {
+      x: sx, y: sy,
+      vx: dirX * speed, vy: dirY * speed,
+      len: rand(150, 240),
+      life: rand(0.95, 1.45),
+      age: 0
+    };
+  }
+
+  function updateAndDrawMeteor(dt, move) {
+    if (!move) return;
+    if (!meteor) {
+      if (elapsed >= nextMeteorAt) spawnMeteor();
+      else return;
+    }
+    var m = meteor;
+    m.age += dt;
+    m.x += m.vx * dt;
+    m.y += m.vy * dt;
+    var t = m.age / m.life;
+    if (t >= 1 || m.x < -180 || m.x > W + 180 || m.y > H + 180) {
+      meteor = null;
+      nextMeteorAt = elapsed + rand(4, 7);
+      return;
+    }
+    var fade = Math.sin(Math.min(1, t) * Math.PI);
+    var sp = Math.sqrt(m.vx * m.vx + m.vy * m.vy) || 1;
+    var ux = m.vx / sp, uy = m.vy / sp;
+    var tailX = m.x - ux * m.len;
+    var tailY = m.y - uy * m.len;
+    var grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+    grad.addColorStop(0, "rgba(255,255,255," + (0.95 * fade).toFixed(3) + ")");
+    grad.addColorStop(0.22, "rgba(255,240,205," + (0.6 * fade).toFixed(3) + ")");
+    grad.addColorStop(0.6, "rgba(255,214,236," + (0.22 * fade).toFixed(3) + ")");
+    grad.addColorStop(1, "rgba(255,214,236,0)");
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(m.x, m.y);
+    ctx.lineTo(tailX, tailY);
+    ctx.stroke();
+    var hs = 34;
+    ctx.globalAlpha = fade * 0.95;
+    ctx.drawImage(glowSprites[0], m.x - hs / 2, m.y - hs / 2, hs, hs);
+    ctx.globalAlpha = fade;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, 2.1, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function frame(now) {
+    rafId = requestAnimationFrame(frame);
+    if (document.hidden) {
+      lastTime = now;
+      return;
+    }
+    var dt = (now - lastTime) / 1000;
+    lastTime = now;
+    if (!(dt > 0)) dt = 0.016;
+    if (dt > 0.05) dt = 0.05;
+    elapsed += dt;
+
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    for (var i = 0; i < stars.length; i++) {
+      var next = drawStar(stars[i], true, dt);
+      if (next) stars[i] = next;
+    }
+    updateAndDrawMeteor(dt, true);
+    ctx.globalAlpha = 1;
+  }
+
+  function drawStatic() {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    for (var i = 0; i < stars.length; i++) drawStar(stars[i], false, 0);
+    ctx.globalAlpha = 1;
+  }
+
+  function stopLoop() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }
+
+  function startLoop() {
+    if (rafId || reduceMotion) return;
+    lastTime = nowMs();
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.max(1, Math.round(W * DPR));
+    canvas.height = Math.max(1, Math.round(H * DPR));
+    cx = W / 2;
+    cy = H / 2;
+    maxR = Math.sqrt(cx * cx + cy * cy) * 1.06;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildStars();
+    meteor = null;
+    nextMeteorAt = elapsed + rand(3.5, 6);
+    if (reduceMotion) {
+      stopLoop();
+      drawStatic();
+    } else {
+      startLoop();
+    }
+  }
+
+  function onMotionChange() {
+    reduceMotion = !!(mq && mq.matches);
+    if (reduceMotion) {
+      stopLoop();
+      buildStars();
+      drawStatic();
+    } else {
+      elapsed = 0;
+      resize();
+      startLoop();
+    }
+  }
+
+  var resizeTimer = 0;
+  function onResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 80);
+  }
+
+  for (var i = 0; i < PALETTE.length; i++) {
+    glowSprites.push(makeGlowSprite(PALETTE[i]));
+    flareSprites.push(makeFlareSprite(PALETTE[i]));
+  }
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener("change", onMotionChange);
+    else if (mq.addListener) mq.addListener(onMotionChange);
+  }
+  window.addEventListener("resize", onResize);
+  window.addEventListener("orientationchange", onResize);
+  document.addEventListener("visibilitychange", function () { lastTime = nowMs(); });
+  resize();
+})();
 </script>
 </body>
 </html>
