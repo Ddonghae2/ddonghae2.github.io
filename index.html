@@ -24,7 +24,8 @@
 <style>
 /*
   테마: 블링블링 미드나잇 스파클 + 스타워즈 별빛 워프 (2026-12-28 갱신)
-  - 바탕: 딥 스페이스 방사형 그라데이션(#140933 → #050311) + <canvas id="starfield"> 반짝이는 별빛/워프/유성
+  - 바탕: 딥 스페이스 방사형 그라데이션(#140933 → #050311) + <canvas id="starfield"> 반짝이는 별빛/워프
+  - 유성우: <canvas id="meteors-front"> 전체 화면 투명 오버레이(z-index: 50, pointer-events: none)로 간판·카드·글자 위를 유성이 지나감 (2.2~4.2초마다 1~2개)
   - 상단 간판: 딥 퍼플-미드나잇 유리판 + 골드/핑크 글로우 테두리
   - 티켓 카드·간판·궁합 박스: 약 30% 비치는 반투명 유리(rgba ~0.66–0.72 + backdrop-filter: blur)로 뒤쪽 별빛이 은은하게 비침. 글자·배지·버튼은 불투명 색상 그대로 유지
   - 티켓 카드: 깨끗한 아이보리 유리 + 골드/로즈골드 테두리 + 은은한 광택 스침
@@ -148,6 +149,17 @@ body {
   width: 100%;
   height: 100%;
   z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* 유성우 전면 오버레이 캔버스: 간판·카드·글자 위(전체 화면)로 유성이 지나가도록 최상위 z-index, 클릭·스크롤은 그대로 통과 */
+#meteors-front {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
   pointer-events: none;
   display: block;
 }
@@ -1009,6 +1021,7 @@ body {
 </head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
+<canvas id="meteors-front" aria-hidden="true"></canvas>
 <div class="wrap">
   <header class="signboard">
     <div class="visitor-row" aria-label="방문자 수">
@@ -1771,7 +1784,7 @@ render();
    · 깊은 우주 위에서 별들이 개별적으로 0.05 ↔ 1.0 반짝임
    · 중심에서 바깥으로 아주 천천히 다가오는 원근감 워프 드리프트
    · 밝은 별은 4갈래 십자 광채 + 은은한 글로우 (화이트·연골드·연하늘·연핑크)
-   · 가끔 유성 한 개가 스쳐 지나감 (4~7초 간격)
+   · 유성우는 아래 #meteors-front 전면 오버레이 캔버스에서 따로 그림
    · prefers-reduced-motion: reduce → 움직임 없이 정적 별자리만 */
 (function () {
   "use strict";
@@ -1795,8 +1808,6 @@ render();
   var stars = [];
   var glowSprites = [];
   var flareSprites = [];
-  var meteor = null;
-  var nextMeteorAt = 4.5;
   var elapsed = 0;
   var lastTime = 0;
   var rafId = 0;
@@ -1954,67 +1965,6 @@ render();
     return s;
   }
 
-  function spawnMeteor() {
-    var fromLeft = Math.random() < 0.65;
-    var ang = rand(0.14 * Math.PI, 0.32 * Math.PI);
-    var speed = rand(620, 920);
-    var dirX = fromLeft ? Math.cos(ang) : -Math.cos(ang);
-    var dirY = Math.sin(ang);
-    var sx = fromLeft ? rand(-0.08 * W, W * 0.5) : rand(W * 0.5, W * 1.08);
-    var sy = rand(-0.06 * H, H * 0.34);
-    meteor = {
-      x: sx, y: sy,
-      vx: dirX * speed, vy: dirY * speed,
-      len: rand(150, 240),
-      life: rand(0.95, 1.45),
-      age: 0
-    };
-  }
-
-  function updateAndDrawMeteor(dt, move) {
-    if (!move) return;
-    if (!meteor) {
-      if (elapsed >= nextMeteorAt) spawnMeteor();
-      else return;
-    }
-    var m = meteor;
-    m.age += dt;
-    m.x += m.vx * dt;
-    m.y += m.vy * dt;
-    var t = m.age / m.life;
-    if (t >= 1 || m.x < -180 || m.x > W + 180 || m.y > H + 180) {
-      meteor = null;
-      nextMeteorAt = elapsed + rand(4, 7);
-      return;
-    }
-    var fade = Math.sin(Math.min(1, t) * Math.PI);
-    var sp = Math.sqrt(m.vx * m.vx + m.vy * m.vy) || 1;
-    var ux = m.vx / sp, uy = m.vy / sp;
-    var tailX = m.x - ux * m.len;
-    var tailY = m.y - uy * m.len;
-    var grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-    grad.addColorStop(0, "rgba(255,255,255," + (0.95 * fade).toFixed(3) + ")");
-    grad.addColorStop(0.22, "rgba(255,240,205," + (0.6 * fade).toFixed(3) + ")");
-    grad.addColorStop(0.6, "rgba(255,214,236," + (0.22 * fade).toFixed(3) + ")");
-    grad.addColorStop(1, "rgba(255,214,236,0)");
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = grad;
-    ctx.lineWidth = 2.4;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(m.x, m.y);
-    ctx.lineTo(tailX, tailY);
-    ctx.stroke();
-    var hs = 34;
-    ctx.globalAlpha = fade * 0.95;
-    ctx.drawImage(glowSprites[0], m.x - hs / 2, m.y - hs / 2, hs, hs);
-    ctx.globalAlpha = fade;
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath();
-    ctx.arc(m.x, m.y, 2.1, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
   function frame(now) {
     rafId = requestAnimationFrame(frame);
     if (document.hidden) {
@@ -2035,7 +1985,6 @@ render();
       var next = drawStar(stars[i], true, dt);
       if (next) stars[i] = next;
     }
-    updateAndDrawMeteor(dt, true);
     ctx.globalAlpha = 1;
   }
 
@@ -2070,8 +2019,6 @@ render();
     maxR = Math.sqrt(cx * cx + cy * cy) * 1.06;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     buildStars();
-    meteor = null;
-    nextMeteorAt = elapsed + rand(3.5, 6);
     if (reduceMotion) {
       stopLoop();
       drawStatic();
@@ -2103,6 +2050,244 @@ render();
     glowSprites.push(makeGlowSprite(PALETTE[i]));
     flareSprites.push(makeFlareSprite(PALETTE[i]));
   }
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener("change", onMotionChange);
+    else if (mq.addListener) mq.addListener(onMotionChange);
+  }
+  window.addEventListener("resize", onResize);
+  window.addEventListener("orientationchange", onResize);
+  document.addEventListener("visibilitychange", function () { lastTime = nowMs(); });
+  resize();
+})();
+</script>
+<script>
+/* ── ☄️ 전체 화면 유성우 오버레이 (#meteors-front) ──
+   · 간판·카드·글자 위(z-index: 50)를 유성이 지나가도록 별도 투명 캔버스에 그림 (clearRect → 배경 완전 투명)
+   · pointer-events: none → 클릭·스크롤·선택 방해 0
+   · 첫 로드 후 0.35초에 첫 유성 1개가 바로 지나가고, 이후 2.2~4.2초마다 1~2개씩 대각선으로 떨어짐
+   · 화이트 머리 + 연골드/연핑크/연하늘 그라데이션 꼬리(alpha 0.85 → 0) + 은은한 잔광
+   · prefers-reduced-motion: reduce → 유성우 멈춤(캔버스 비움) */
+(function () {
+  "use strict";
+  var canvas = document.getElementById("meteors-front");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var reduceMotion = !!(mq && mq.matches);
+
+  // 꼬리 색: 연골드 · 연핑크 · 연하늘
+  var TINTS = [
+    [255, 233, 176],
+    [255, 214, 236],
+    [191, 227, 255]
+  ];
+
+  var W = 0, H = 0, DPR = 1;
+  var meteors = [];
+  var pending = [];          // 같은 물결에서 조금 늦게 떨어질 두 번째 유성
+  var nextWaveAt = 0.35;     // 첫 유성은 로드 직후 0.35초에 바로
+  var firstWaveDone = false;
+  var elapsed = 0;
+  var lastTime = 0;
+  var rafId = 0;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function nowMs() {
+    return (window.performance && performance.now) ? performance.now() : Date.now();
+  }
+
+  function makeMeteor(quickStart) {
+    // 출발 위치: 좌상단 / 상단 중앙 / 우상단
+    var zone = Math.random();
+    var fromLeft, sx;
+    if (zone < 0.40) {          // 좌상단 → 우하단
+      fromLeft = true;
+      sx = rand(-0.06 * W, 0.34 * W);
+    } else if (zone < 0.70) {   // 상단 중앙 → 좌우 무작위
+      fromLeft = Math.random() < 0.5;
+      sx = rand(0.28 * W, 0.72 * W);
+    } else {                    // 우상단 → 좌하단
+      fromLeft = false;
+      sx = rand(0.66 * W, 1.06 * W);
+    }
+    var ang = rand(0.18 * Math.PI, 0.30 * Math.PI); // 수평에서 약 32°~54° 대각선 낙하
+    var speed = rand(680, 1000);
+    var dirX = (fromLeft ? 1 : -1) * Math.cos(ang);
+    var dirY = Math.sin(ang);
+    var sy = quickStart ? rand(0.02 * H, 0.18 * H) : rand(-0.08 * H, 0.22 * H);
+    var tintIdx = Math.random() < 0.5 ? 0 : (Math.random() < 0.5 ? 1 : 2);
+    return {
+      x: sx, y: sy,
+      vx: dirX * speed, vy: dirY * speed,
+      len: rand(190, 330),
+      width: rand(2.2, 3.1),
+      tint: TINTS[tintIdx],
+      life: rand(1.05, 1.65),
+      age: 0
+    };
+  }
+
+  function spawnWave(first) {
+    meteors.push(makeMeteor(!!first));
+    if (!first && Math.random() < 0.45) {
+      // 45% 확률로 같은 물결에서 0.15~0.55초 뒤 두 번째 유성
+      pending.push({ at: elapsed + rand(0.15, 0.55) });
+    }
+    nextWaveAt = elapsed + rand(2.2, 4.2);
+  }
+
+  function drawMeteor(m, fade) {
+    var sp = Math.sqrt(m.vx * m.vx + m.vy * m.vy) || 1;
+    var ux = m.vx / sp, uy = m.vy / sp;
+    var tailX = m.x - ux * m.len;
+    var tailY = m.y - uy * m.len;
+    var tr = m.tint[0], tg = m.tint[1], tb = m.tint[2];
+
+    // 1) 꼬리: 화이트 머리(최대 alpha 0.85) → 연한 색 → 끝은 완전 투명(0)
+    var grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+    grad.addColorStop(0, "rgba(255,255,255," + (0.85 * fade).toFixed(3) + ")");
+    grad.addColorStop(0.16, "rgba(" + tr + "," + tg + "," + tb + "," + (0.58 * fade).toFixed(3) + ")");
+    grad.addColorStop(0.5, "rgba(" + tr + "," + tg + "," + tb + "," + (0.22 * fade).toFixed(3) + ")");
+    grad.addColorStop(1, "rgba(" + tr + "," + tg + "," + tb + ",0)");
+
+    // 은은한 바깥 잔광 (넓고 흐리게)
+    ctx.strokeStyle = grad;
+    ctx.lineCap = "round";
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = m.width * 3.6;
+    ctx.beginPath();
+    ctx.moveTo(m.x, m.y);
+    ctx.lineTo(tailX, tailY);
+    ctx.stroke();
+
+    // 선명한 꼬리 본체
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = m.width;
+    ctx.beginPath();
+    ctx.moveTo(m.x, m.y);
+    ctx.lineTo(tailX, tailY);
+    ctx.stroke();
+
+    // 2) 머리 잔광: 화이트 중심 → 연한 색 → 투명
+    var hr = 20;
+    var hg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, hr);
+    hg.addColorStop(0, "rgba(255,255,255," + (0.85 * fade).toFixed(3) + ")");
+    hg.addColorStop(0.3, "rgba(" + tr + "," + tg + "," + tb + "," + (0.40 * fade).toFixed(3) + ")");
+    hg.addColorStop(1, "rgba(" + tr + "," + tg + "," + tb + ",0)");
+    ctx.fillStyle = hg;
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, hr, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 3) 머리 별: 또렷한 화이트 코어
+    ctx.fillStyle = "rgba(255,255,255," + (0.95 * fade).toFixed(3) + ")";
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, m.width * 1.05, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function frame(now) {
+    rafId = requestAnimationFrame(frame);
+    if (document.hidden) {
+      lastTime = now;
+      return;
+    }
+    var dt = (now - lastTime) / 1000;
+    lastTime = now;
+    if (!(dt > 0)) dt = 0.016;
+    if (dt > 0.05) dt = 0.05;
+    elapsed += dt;
+
+    if (elapsed >= nextWaveAt) {
+      spawnWave(!firstWaveDone);
+      firstWaveDone = true;
+    }
+    while (pending.length && pending[0].at <= elapsed) {
+      pending.shift();
+      meteors.push(makeMeteor(false));
+    }
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, W, H);   // 배경 완전 투명
+    ctx.globalCompositeOperation = "lighter";
+
+    for (var i = meteors.length - 1; i >= 0; i--) {
+      var m = meteors[i];
+      m.age += dt;
+      m.x += m.vx * dt;
+      m.y += m.vy * dt;
+      var t = m.age / m.life;
+      var out = m.x < -m.len - 40 || m.x > W + m.len + 40 || m.y > H + m.len + 40 || m.y < -m.len - 40;
+      if (t >= 1 || out) {
+        meteors.splice(i, 1);
+        continue;
+      }
+      // 나타나자마자 밝아지고(0.1), 끝나기 직전 40% 구간에서 서서히 사라짐
+      var fade = Math.min(1, t / 0.1) * Math.min(1, (1 - t) / 0.4);
+      drawMeteor(m, fade);
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  function stopLoop() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }
+
+  function clearAll() {
+    meteors = [];
+    pending = [];
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, W, H);
+  }
+
+  function startLoop() {
+    if (rafId || reduceMotion) return;
+    lastTime = nowMs();
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.max(1, Math.round(W * DPR));
+    canvas.height = Math.max(1, Math.round(H * DPR));
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (reduceMotion) {
+      stopLoop();
+      clearAll();
+    } else {
+      startLoop();
+    }
+  }
+
+  function onMotionChange() {
+    reduceMotion = !!(mq && mq.matches);
+    if (reduceMotion) {
+      stopLoop();
+      clearAll();
+    } else {
+      elapsed = 0;
+      firstWaveDone = false;
+      nextWaveAt = 0.35;
+      resize();
+      startLoop();
+    }
+  }
+
+  var resizeTimer = 0;
+  function onResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 80);
+  }
+
   if (mq) {
     if (mq.addEventListener) mq.addEventListener("change", onMotionChange);
     else if (mq.addListener) mq.addListener(onMotionChange);
