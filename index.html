@@ -20,66 +20,63 @@
 <meta property="og:title" content="노로그인 무료경품 · 똥해">
 <meta property="og:description" content="회원가입·인스타 팔로우 없이 1분 만에 끝나는 최신 무료경품·설문·퀴즈 모음">
 <meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#1a0a3f">
 <style>
 /*
-  세 가지 물건 후보:
-  1. 초록 펠트 복권방 카운터 위의 절취선 경품 응모권 보드 (선명한 에메랄드 초록 바탕 + 크림 티켓)
-  2. 동네 문구점 뽑기 기계 캡슐 선반 (파스텔 유리통 + 은색 다이얼)
-  3. 지하철역 노란 전광판 안내판 (검은 도트 매트릭스 + 노랑 글씨)
-
-  선택: 1번 — 초록 펠트 복권방 응모권 보드.
-  이유: '똥해'(초록색 복슬복슬한 ㅍ 캐릭터)와 '노로그인 경품'의 직관적인 행운·응모권 이미지를 한 번에 담는 색이자,
-  일반 흰색 앱 카드와 완전히 다른 개성으로 남들에게 공유했을 때도 한눈에 기억된다.
-  배경: 맑고 진한 에메랄드 펠트(#15803d, 다크모드 #0b3b22).
-  배치: 상단 간판 + 실시간 카운터 + 절취선 경품 티켓들이 모바일은 1열, 넓은 화면은 2~3열 그리드로 펼쳐진다.
+  테마: 블링블링 미드나잇 스파클 (2026-12-28 갱신)
+  - 바탕: 딥 로열 네이비·미드나잇 퍼플 → 핑크·골드 글로시 그라데이션 + 반짝이는 별빛/스파클 애니메이션
+  - 상단 간판: 딥 퍼플-미드나잇 유리판 + 골드/핑크 글로우 테두리
+  - 티켓 카드: 깨끗한 아이보리 + 골드/로즈골드 테두리 + 은은한 광택 스침
+  - 포인트: 골드(#facc15)·로즈(#f472b6)·바이올렛(#7c3aed)
+  배치: 상단 간판(우측 최상단 방문자 카운터) + 실시간 카운터 + 절취선 경품 티켓 그리드.
 */
 
 :root {
-  --bg: #15803d;
-  --bg-deep: #116631;
-  --bg-dot: rgba(255, 255, 255, 0.08);
+  --bg: #1a0a3f;
+  --bg-deep: #14082f;
+  --bg-dot: rgba(255, 255, 255, 0.06);
   --surface: #fffdf5;
-  --surface-alt: #f4f1e4;
-  --ink: #17231b;
-  --ink-muted: #4b5e51;
-  --line: #d7d2bd;
+  --surface-alt: #f6f0e2;
+  --ink: #1c1233;
+  --ink-muted: #55446e;
+  --line: #e6d9c2;
   --accent: #facc15;
   --accent-ink: #1a1600;
-  --stamp: #dc2626;
-  --ok: #15803d;
-  --ok-bg: #dcfce7;
+  --stamp: #e11d48;
+  --ok: #6d28d9;
+  --ok-bg: #f1e6ff;
   --warn: #b45309;
   --warn-bg: #fef3c7;
-  --chip-bg: rgba(255, 253, 245, 0.16);
+  --chip-bg: rgba(255, 253, 245, 0.14);
   --chip-ink: #fffdf5;
   --chip-active-bg: #facc15;
   --chip-active-ink: #1a1600;
-  --shadow: 0 6px 0 rgba(10, 48, 24, 0.28);
+  --shadow: 0 6px 0 rgba(8, 3, 24, 0.45);
   --radius: 16px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c3d22;
-    --bg-deep: #072816;
-    --bg-dot: rgba(255, 255, 255, 0.045);
-    --surface: #142b1e;
-    --surface-alt: #1b3827;
-    --ink: #f3f7f4;
-    --ink-muted: #a6bfb0;
-    --line: #29503a;
+    --bg: #0c0522;
+    --bg-deep: #0a0420;
+    --bg-dot: rgba(255, 255, 255, 0.04);
+    --surface: #1b1140;
+    --surface-alt: #251857;
+    --ink: #fbf3ff;
+    --ink-muted: #c3b0e6;
+    --line: #4b2f8f;
     --accent: #fde047;
     --accent-ink: #191500;
-    --stamp: #f87171;
-    --ok: #86efac;
-    --ok-bg: #144528;
+    --stamp: #fb7185;
+    --ok: #d8b4fe;
+    --ok-bg: #2e1a63;
     --warn: #fcd34d;
     --warn-bg: #453109;
     --chip-bg: rgba(255, 255, 255, 0.1);
-    --chip-ink: #f3f7f4;
+    --chip-ink: #f7f0ff;
     --chip-active-bg: #fde047;
     --chip-active-ink: #191500;
-    --shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+    --shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
   }
 }
 
@@ -89,28 +86,121 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--bg);
-  background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
-  background-size: 16px 16px;
   color: var(--ink);
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
+html { background-color: #12072e; }
+
+/* 블링블링 밤하늘 바탕: 딥 미드나잇 퍼플 → 핑크·골드 글로시 그라데이션 */
+body {
+  position: relative;
+  background-color: #12072e;
+  background-image:
+    radial-gradient(1200px 720px at 8% -10%, rgba(244, 114, 182, 0.34), transparent 62%),
+    radial-gradient(900px 620px at 96% 4%, rgba(250, 204, 21, 0.20), transparent 60%),
+    radial-gradient(1100px 760px at 50% 112%, rgba(124, 58, 237, 0.50), transparent 66%),
+    radial-gradient(700px 520px at 78% 62%, rgba(192, 132, 252, 0.22), transparent 65%),
+    linear-gradient(160deg, #07031c 0%, #160a3d 24%, #2a1063 50%, #3a1476 70%, #1e0b4b 88%, #0b0524 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* 반짝이는 별빛·스파클 레이어 (pointer-events: none) */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  will-change: opacity, transform;
+}
+
+/* 작은 별가루 — 잔잔하게 반짝임 */
+body::before {
+  background-image:
+    radial-gradient(1.6px 1.6px at 24px 34px, rgba(255, 255, 255, 0.95) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 132px 92px, rgba(255, 236, 179, 0.90) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 208px 176px, rgba(253, 230, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 76px 222px, rgba(255, 255, 255, 0.80) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 264px 48px, rgba(255, 214, 245, 0.85) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 300px 240px, rgba(255, 245, 200, 0.80) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 48px 148px, rgba(220, 200, 255, 0.85) 50%, transparent 51%);
+  background-size: 340px 300px;
+  animation: twinkle 4.2s ease-in-out infinite alternate;
+}
+
+/* 반짝임이 큰 별 + 네 갈래 스파클 긴트 — 천천히 반짝이며 살짝 떠오름 */
+body::after {
+  background-image:
+    radial-gradient(ellipse 18px 1.6px at 12% 18%, rgba(255, 255, 255, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 1.6px 18px at 12% 18%, rgba(255, 255, 255, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 5px 5px at 12% 18%, #ffffff 0 22%, rgba(250, 204, 21, 0.55) 55%, transparent 78%),
+    radial-gradient(ellipse 24px 2px at 86% 12%, rgba(255, 244, 214, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 2px 24px at 86% 12%, rgba(255, 244, 214, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 6px 6px at 86% 12%, #ffffff 0 22%, rgba(244, 114, 182, 0.55) 55%, transparent 78%),
+    radial-gradient(ellipse 15px 1.4px at 78% 74%, rgba(255, 232, 246, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 1.4px 15px at 78% 74%, rgba(255, 232, 246, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 4.5px 4.5px at 78% 74%, #ffffff 0 22%, rgba(192, 132, 252, 0.55) 55%, transparent 78%),
+    radial-gradient(ellipse 20px 1.8px at 24% 82%, rgba(255, 248, 220, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 1.8px 20px at 24% 82%, rgba(255, 248, 220, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 5.5px 5.5px at 24% 82%, #ffffff 0 22%, rgba(250, 204, 21, 0.55) 55%, transparent 78%),
+    radial-gradient(ellipse 26px 2px at 54% 8%, rgba(255, 240, 250, 0.9) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 2px 26px at 54% 8%, rgba(255, 240, 250, 0.9) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 6px 6px at 54% 8%, #ffffff 0 22%, rgba(244, 114, 182, 0.5) 55%, transparent 78%),
+    radial-gradient(2.6px 2.6px at 38% 36%, rgba(255, 255, 255, 0.9) 30%, rgba(253, 224, 71, 0.5) 55%, transparent 72%),
+    radial-gradient(2.2px 2.2px at 66% 46%, rgba(255, 250, 220, 0.9) 30%, rgba(250, 204, 21, 0.45) 60%, transparent 72%),
+    radial-gradient(2.8px 2.8px at 92% 56%, rgba(255, 255, 255, 0.9) 25%, rgba(192, 132, 252, 0.5) 58%, transparent 72%),
+    radial-gradient(2.2px 2.2px at 8% 58%, rgba(255, 255, 255, 0.9) 30%, rgba(244, 114, 182, 0.45) 60%, transparent 72%),
+    radial-gradient(2.4px 2.4px at 44% 94%, rgba(255, 255, 255, 0.85) 30%, rgba(253, 224, 71, 0.45) 58%, transparent 72%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  animation: sparkleDrift 6.5s ease-in-out infinite alternate;
+  animation-delay: -2.4s;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.35; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+@keyframes sparkleDrift {
+  0% { opacity: 0.45; transform: translate3d(0, 6px, 0) scale(1); }
+  50% { opacity: 1; transform: translate3d(0, -6px, 0) scale(1.015); }
+  100% { opacity: 0.6; transform: translate3d(0, 2px, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+  .ticket::before { animation: none; }
+}
+
 .wrap {
+  position: relative;
+  z-index: 1;
   max-width: 1120px;
   margin: 0 auto;
   padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
 }
 
-/* Header Signboard */
+/* Header Signboard — 딥 퍼플-미드나잇 유리판 + 골드/핑크 글로우 테두리 */
 .signboard {
-  background: var(--surface);
+  background:
+    radial-gradient(620px 180px at 12% 0%, rgba(244, 114, 182, 0.30), transparent 70%),
+    radial-gradient(520px 200px at 100% 100%, rgba(250, 204, 21, 0.22), transparent 72%),
+    linear-gradient(150deg, #1a0a45 0%, #2a1063 42%, #3c1677 68%, #190840 100%);
   border: 3px solid var(--accent);
   border-radius: 22px;
   padding: 18px 18px 16px;
-  box-shadow: var(--shadow);
+  box-shadow:
+    0 0 0 1px rgba(251, 113, 133, 0.60),
+    0 0 26px rgba(236, 72, 153, 0.45),
+    0 0 56px rgba(250, 204, 21, 0.22),
+    0 10px 28px rgba(5, 2, 18, 0.55);
   position: relative;
 }
 
@@ -133,11 +223,11 @@ html, body {
   width: 54px;
   height: 54px;
   border-radius: 16px;
-  background: #22c55e;
-  border: 2.5px solid var(--ink);
+  background: linear-gradient(145deg, #fff3b0 0%, #facc15 42%, #fb7185 100%);
+  border: 2.5px solid #fff8dc;
   display: grid;
   place-items: center;
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+  box-shadow: 0 0 0 2px rgba(76, 29, 149, 0.55), 0 0 20px rgba(250, 204, 21, 0.55), 0 3px 0 rgba(0, 0, 0, 0.25);
 }
 
 .brand h1 {
@@ -145,27 +235,29 @@ html, body {
   font-family: "Jua", "Pretendard", sans-serif;
   font-size: clamp(23px, 5.2vw, 34px);
   line-height: 1.12;
-  color: var(--ink);
+  color: #fffaf0;
   letter-spacing: -0.02em;
+  text-shadow: 0 0 20px rgba(250, 204, 21, 0.38), 0 2px 0 rgba(0, 0, 0, 0.28);
 }
 
 .brand p {
   margin: 4px 0 0;
   font-size: 13.5px;
-  color: var(--ink-muted);
+  color: #d9c8f7;
   line-height: 1.35;
 }
 
 .live-pill {
   flex: 0 0 auto;
-  background: var(--ok-bg);
-  color: var(--ok);
-  border: 1.5px solid var(--ok);
+  background: rgba(250, 204, 21, 0.16);
+  color: #ffe58a;
+  border: 1.5px solid rgba(250, 204, 21, 0.70);
   border-radius: 999px;
   padding: 6px 11px;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.20);
 }
 
 /* Visitor counter (hits.sh — no signup, today / total) — 상단 우측 */
@@ -194,19 +286,21 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--surface-alt);
-  border: 1.5px solid var(--line);
+  background: rgba(18, 8, 46, 0.72);
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
   border-radius: 999px;
   padding: 5px 10px 5px 12px;
-  color: var(--ink);
+  color: #fff7e0;
   line-height: 1;
   max-width: 100%;
+  box-shadow: 0 0 16px rgba(244, 114, 182, 0.24);
 }
 
 .visitor-pill .visitor-cap {
   font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
+  color: #ffe58a;
 }
 
 .visitor-pill img {
@@ -226,12 +320,13 @@ html, body {
 }
 
 .counter {
-  background: var(--surface-alt);
-  border: 1.5px solid var(--line);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(250, 204, 21, 0.38);
   border-radius: 12px;
   padding: 9px 10px;
   text-align: center;
   min-width: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 .counter .num {
@@ -239,12 +334,13 @@ html, body {
   font-size: 24px;
   font-weight: 800;
   line-height: 1.05;
-  color: var(--ink);
+  color: #fff6d6;
+  text-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
 }
 
 .counter .lbl {
   font-size: 11.5px;
-  color: var(--ink-muted);
+  color: #cdbcf0;
   margin-top: 3px;
   font-weight: 600;
 }
@@ -269,13 +365,14 @@ html, body {
   min-width: 0;
   height: 46px;
   border-radius: 14px;
-  border: 2px solid rgba(255, 253, 245, 0.35);
+  border: 2px solid rgba(250, 204, 21, 0.45);
   background: var(--surface);
   color: var(--ink);
   font-family: inherit;
   font-size: 15px;
   padding: 0 14px;
   outline: none;
+  box-shadow: 0 4px 16px rgba(5, 2, 18, 0.30);
 }
 
 .search-input:focus {
@@ -286,7 +383,7 @@ html, body {
   flex: 0 0 auto;
   height: 46px;
   border-radius: 14px;
-  border: 2px solid rgba(255, 253, 245, 0.35);
+  border: 2px solid rgba(250, 204, 21, 0.45);
   background: var(--surface);
   color: var(--ink);
   font-family: inherit;
@@ -294,6 +391,7 @@ html, body {
   font-weight: 700;
   padding: 0 12px;
   cursor: pointer;
+  box-shadow: 0 4px 16px rgba(5, 2, 18, 0.30);
 }
 
 .chip-scroll {
@@ -311,7 +409,7 @@ html, body {
   min-height: 44px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1.5px solid rgba(255, 253, 245, 0.35);
+  border: 1.5px solid rgba(250, 204, 21, 0.40);
   background: var(--chip-bg);
   color: var(--chip-ink);
   font-family: inherit;
@@ -352,14 +450,34 @@ html, body {
 .ticket {
   background: var(--surface);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: 0 6px 0 rgba(10, 4, 30, 0.42), 0 12px 26px rgba(8, 2, 26, 0.35), 0 0 0 1px rgba(244, 114, 182, 0.30), 0 0 22px rgba(250, 204, 21, 0.16);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   position: relative;
-  border: 2px solid rgba(0, 0, 0, 0.08);
+  border: 2px solid rgba(250, 204, 21, 0.75);
   transition: opacity 0.2s ease, transform 0.12s ease;
   min-width: 0;
+}
+
+/* 카드를 스윽 지나가는 글로시 광택 */
+.ticket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.55) 47%, rgba(255, 240, 200, 0.35) 52%, transparent 62%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  background-position: 0% 0;
+  animation: ticketShine 7s ease-in-out infinite;
+  opacity: 0.22;
+}
+
+@keyframes ticketShine {
+  0%, 55% { background-position: 0% 0; }
+  90%, 100% { background-position: 100% 0; }
 }
 
 .ticket.is-done {
@@ -583,12 +701,13 @@ html, body {
 .footer-box {
   margin-top: 22px;
   background: var(--bg-deep);
-  color: #eefbf3;
+  color: #efe7ff;
   border-radius: 16px;
   padding: 14px 16px;
   font-size: 12.5px;
   line-height: 1.55;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.25);
 }
 .footer-box strong { color: var(--accent); }
 .footer-actions {
@@ -617,7 +736,7 @@ html, body {
     <div class="visitor-row" aria-label="방문자 수">
       <div class="visitor-pill">
         <span class="visitor-cap"><span aria-hidden="true">👀</span> 방문자 수</span>
-        <img src="https://hits.sh/ddonghae2.github.io.svg?view=today-total&amp;label=%EC%98%A4%EB%8A%98%20%2F%20%EC%A0%84%EC%B2%B4&amp;labelColor=116631&amp;color=facc15" alt="방문자 수 오늘 / 전체" width="104" height="20" referrerpolicy="no-referrer" onerror="this.closest('.visitor-pill').style.display='none'">
+        <img src="https://hits.sh/ddonghae2.github.io.svg?view=today-total&amp;label=%EC%98%A4%EB%8A%98%20%2F%20%EC%A0%84%EC%B2%B4&amp;labelColor=4c1d95&amp;color=facc15" alt="방문자 수 오늘 / 전체" width="104" height="20" referrerpolicy="no-referrer" onerror="this.closest('.visitor-pill').style.display='none'">
       </div>
     </div>
 
@@ -625,10 +744,10 @@ html, body {
       <div class="brand">
         <div class="mascot" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-            <rect x="6" y="7" width="24" height="4.5" rx="2.2" fill="#17231b"/>
-            <rect x="11" y="10" width="4.5" height="16" rx="2" fill="#17231b"/>
-            <rect x="20.5" y="10" width="4.5" height="16" rx="2" fill="#17231b"/>
-            <rect x="5" y="24.5" width="26" height="4.5" rx="2.2" fill="#17231b"/>
+            <rect x="6" y="7" width="24" height="4.5" rx="2.2" fill="#2a1063"/>
+            <rect x="11" y="10" width="4.5" height="16" rx="2" fill="#2a1063"/>
+            <rect x="20.5" y="10" width="4.5" height="16" rx="2" fill="#2a1063"/>
+            <rect x="5" y="24.5" width="26" height="4.5" rx="2.2" fill="#2a1063"/>
             <circle cx="15" cy="18" r="1.8" fill="#fffdf5"/>
             <circle cx="21" cy="18" r="1.8" fill="#fffdf5"/>
           </svg>
