@@ -35,6 +35,7 @@
   --bg: #1a0a3f;
   --bg-deep: #14082f;
   --bg-dot: rgba(255, 255, 255, 0.06);
+  --notch: #2b1061;
   --surface: #fffdf5;
   --surface-alt: #f6f0e2;
   --ink: #1c1233;
@@ -60,6 +61,7 @@
     --bg: #0c0522;
     --bg-deep: #0a0420;
     --bg-dot: rgba(255, 255, 255, 0.04);
+    --notch: #0d0628;
     --surface: #1b1140;
     --surface-alt: #251857;
     --ink: #fbf3ff;
@@ -99,11 +101,12 @@ body {
   position: relative;
   background-color: #12072e;
   background-image:
-    radial-gradient(1200px 720px at 8% -10%, rgba(244, 114, 182, 0.34), transparent 62%),
-    radial-gradient(900px 620px at 96% 4%, rgba(250, 204, 21, 0.20), transparent 60%),
-    radial-gradient(1100px 760px at 50% 112%, rgba(124, 58, 237, 0.50), transparent 66%),
-    radial-gradient(700px 520px at 78% 62%, rgba(192, 132, 252, 0.22), transparent 65%),
-    linear-gradient(160deg, #07031c 0%, #160a3d 24%, #2a1063 50%, #3a1476 70%, #1e0b4b 88%, #0b0524 100%);
+    radial-gradient(1200px 720px at 8% -10%, rgba(244, 114, 182, 0.42), transparent 62%),
+    radial-gradient(900px 620px at 96% 2%, rgba(250, 204, 21, 0.24), transparent 60%),
+    radial-gradient(900px 620px at 100% 55%, rgba(251, 113, 133, 0.22), transparent 64%),
+    radial-gradient(1100px 760px at 50% 112%, rgba(124, 58, 237, 0.52), transparent 66%),
+    radial-gradient(800px 600px at 18% 100%, rgba(192, 132, 252, 0.30), transparent 66%),
+    linear-gradient(160deg, #05021a 0%, #140838 22%, #2a1063 48%, #3a1476 68%, #210c52 86%, #090420 100%);
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
@@ -113,7 +116,7 @@ body::before,
 body::after {
   content: "";
   position: fixed;
-  inset: -20%;
+  inset: -4%;
   pointer-events: none;
   z-index: 0;
   will-change: opacity, transform;
@@ -123,12 +126,17 @@ body::after {
 body::before {
   background-image:
     radial-gradient(1.6px 1.6px at 24px 34px, rgba(255, 255, 255, 0.95) 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 132px 92px, rgba(255, 236, 179, 0.90) 50%, transparent 51%),
-    radial-gradient(1.8px 1.8px at 208px 176px, rgba(253, 230, 255, 0.85) 50%, transparent 51%),
-    radial-gradient(1.3px 1.3px at 76px 222px, rgba(255, 255, 255, 0.80) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 264px 48px, rgba(255, 214, 245, 0.85) 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 300px 240px, rgba(255, 245, 200, 0.80) 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 48px 148px, rgba(220, 200, 255, 0.85) 50%, transparent 51%);
+    radial-gradient(1.4px 1.4px at 118px 84px, rgba(255, 236, 179, 0.90) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 196px 152px, rgba(253, 230, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 68px 206px, rgba(255, 255, 255, 0.80) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 256px 44px, rgba(255, 214, 245, 0.85) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 286px 232px, rgba(255, 245, 200, 0.80) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 44px 138px, rgba(220, 200, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1.7px 1.7px at 164px 268px, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 92px 26px, rgba(255, 230, 190, 0.85) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 232px 118px, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 302px 168px, rgba(230, 215, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 142px 200px, rgba(255, 240, 170, 0.80) 50%, transparent 51%);
   background-size: 340px 300px;
   animation: twinkle 4.2s ease-in-out infinite alternate;
 }
@@ -136,26 +144,32 @@ body::before {
 /* 반짝임이 큰 별 + 네 갈래 스파클 긴트 — 천천히 반짝이며 살짝 떠오름 */
 body::after {
   background-image:
-    radial-gradient(ellipse 18px 1.6px at 12% 18%, rgba(255, 255, 255, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 1.6px 18px at 12% 18%, rgba(255, 255, 255, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 5px 5px at 12% 18%, #ffffff 0 22%, rgba(250, 204, 21, 0.55) 55%, transparent 78%),
-    radial-gradient(ellipse 24px 2px at 86% 12%, rgba(255, 244, 214, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 2px 24px at 86% 12%, rgba(255, 244, 214, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 6px 6px at 86% 12%, #ffffff 0 22%, rgba(244, 114, 182, 0.55) 55%, transparent 78%),
-    radial-gradient(ellipse 15px 1.4px at 78% 74%, rgba(255, 232, 246, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 1.4px 15px at 78% 74%, rgba(255, 232, 246, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 4.5px 4.5px at 78% 74%, #ffffff 0 22%, rgba(192, 132, 252, 0.55) 55%, transparent 78%),
-    radial-gradient(ellipse 20px 1.8px at 24% 82%, rgba(255, 248, 220, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 1.8px 20px at 24% 82%, rgba(255, 248, 220, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 5.5px 5.5px at 24% 82%, #ffffff 0 22%, rgba(250, 204, 21, 0.55) 55%, transparent 78%),
-    radial-gradient(ellipse 26px 2px at 54% 8%, rgba(255, 240, 250, 0.9) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 2px 26px at 54% 8%, rgba(255, 240, 250, 0.9) 0 25%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 6px 6px at 54% 8%, #ffffff 0 22%, rgba(244, 114, 182, 0.5) 55%, transparent 78%),
+    radial-gradient(ellipse 18px 1.6px at 8% 14%, rgba(255, 255, 255, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 1.6px 18px at 8% 14%, rgba(255, 255, 255, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 5px 5px at 8% 14%, #ffffff 0 22%, rgba(250, 204, 21, 0.55) 55%, transparent 78%),
+    radial-gradient(ellipse 24px 2px at 88% 10%, rgba(255, 244, 214, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 2px 24px at 88% 10%, rgba(255, 244, 214, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 6px 6px at 88% 10%, #ffffff 0 22%, rgba(244, 114, 182, 0.55) 55%, transparent 78%),
+    radial-gradient(ellipse 15px 1.4px at 90% 44%, rgba(255, 232, 246, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 1.4px 15px at 90% 44%, rgba(255, 232, 246, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 4.5px 4.5px at 90% 44%, #ffffff 0 22%, rgba(192, 132, 252, 0.55) 55%, transparent 78%),
+    radial-gradient(ellipse 20px 1.8px at 14% 52%, rgba(255, 248, 220, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 1.8px 20px at 14% 52%, rgba(255, 248, 220, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 5.5px 5.5px at 14% 52%, #ffffff 0 22%, rgba(250, 204, 21, 0.55) 55%, transparent 78%),
+    radial-gradient(ellipse 26px 2px at 6% 82%, rgba(255, 240, 250, 0.9) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 2px 26px at 6% 82%, rgba(255, 240, 250, 0.9) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 6px 6px at 6% 82%, #ffffff 0 22%, rgba(244, 114, 182, 0.5) 55%, transparent 78%),
+    radial-gradient(ellipse 18px 1.6px at 86% 78%, rgba(255, 244, 214, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 1.6px 18px at 86% 78%, rgba(255, 244, 214, 0.95) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 5px 5px at 86% 78%, #ffffff 0 22%, rgba(250, 204, 21, 0.5) 55%, transparent 78%),
+    radial-gradient(ellipse 22px 1.8px at 52% 96%, rgba(255, 240, 250, 0.9) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 1.8px 22px at 52% 96%, rgba(255, 240, 250, 0.9) 0 25%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 5px 5px at 52% 96%, #ffffff 0 22%, rgba(192, 132, 252, 0.5) 55%, transparent 78%),
     radial-gradient(2.6px 2.6px at 38% 36%, rgba(255, 255, 255, 0.9) 30%, rgba(253, 224, 71, 0.5) 55%, transparent 72%),
     radial-gradient(2.2px 2.2px at 66% 46%, rgba(255, 250, 220, 0.9) 30%, rgba(250, 204, 21, 0.45) 60%, transparent 72%),
     radial-gradient(2.8px 2.8px at 92% 56%, rgba(255, 255, 255, 0.9) 25%, rgba(192, 132, 252, 0.5) 58%, transparent 72%),
     radial-gradient(2.2px 2.2px at 8% 58%, rgba(255, 255, 255, 0.9) 30%, rgba(244, 114, 182, 0.45) 60%, transparent 72%),
-    radial-gradient(2.4px 2.4px at 44% 94%, rgba(255, 255, 255, 0.85) 30%, rgba(253, 224, 71, 0.45) 58%, transparent 72%);
+    radial-gradient(2.4px 2.4px at 44% 92%, rgba(255, 255, 255, 0.85) 30%, rgba(253, 224, 71, 0.45) 58%, transparent 72%);
   background-size: 100% 100%;
   background-repeat: no-repeat;
   animation: sparkleDrift 6.5s ease-in-out infinite alternate;
@@ -258,6 +272,21 @@ body::after {
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 0 14px rgba(250, 204, 21, 0.20);
+}
+
+/* 좁은 화면: 제목이 눌리지 않게 기준 배지를 아랫줄 우측으로 */
+@media (max-width: 480px) {
+  .sign-top {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .brand {
+    flex: 1 1 100%;
+    align-items: flex-start;
+  }
+  .live-pill {
+    margin-left: auto;
+  }
 }
 
 /* Visitor counter (hits.sh — no signup, today / total) — 상단 우측 */
@@ -614,7 +643,7 @@ body::after {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--bg);
+  background: var(--notch);
   top: 0;
 }
 .perf .notch-l { left: -8px; }
