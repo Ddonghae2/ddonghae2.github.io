@@ -168,14 +168,26 @@ html, body {
   white-space: nowrap;
 }
 
-/* Visitor counter (hits.sh — no signup, today / total) */
+/* Visitor counter (hits.sh — no signup, today / total) — 상단 우측 */
 .visitor-row {
-  margin-top: 10px;
+  margin: 0 0 8px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .signboard {
+    padding-top: 56px;
+  }
+  .visitor-row {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    margin: 0;
+  }
 }
 
 .visitor-pill {
@@ -602,6 +614,13 @@ html, body {
 <body>
 <div class="wrap">
   <header class="signboard">
+    <div class="visitor-row" aria-label="방문자 수">
+      <div class="visitor-pill">
+        <span class="visitor-cap"><span aria-hidden="true">👀</span> 방문자 수</span>
+        <img src="https://hits.sh/ddonghae2.github.io.svg?view=today-total&amp;label=%EC%98%A4%EB%8A%98%20%2F%20%EC%A0%84%EC%B2%B4&amp;labelColor=116631&amp;color=facc15" alt="방문자 수 오늘 / 전체" width="104" height="20" referrerpolicy="no-referrer" onerror="this.closest('.visitor-pill').style.display='none'">
+      </div>
+    </div>
+
     <div class="sign-top">
       <div class="brand">
         <div class="mascot" aria-hidden="true">
@@ -634,13 +653,6 @@ html, body {
       <div class="counter">
         <div class="num" id="stat-done">0</div>
         <div class="lbl">내가 응모한 건</div>
-      </div>
-    </div>
-
-    <div class="visitor-row" aria-label="방문자 수">
-      <div class="visitor-pill">
-        <span class="visitor-cap"><span aria-hidden="true">👀</span> 방문자 수</span>
-        <img src="https://hits.sh/ddonghae2.github.io.svg?view=today-total&amp;label=%EC%98%A4%EB%8A%98%20%2F%20%EC%A0%84%EC%B2%B4&amp;labelColor=116631&amp;color=facc15" alt="방문자 수 오늘 / 전체" width="104" height="20" referrerpolicy="no-referrer" onerror="this.closest('.visitor-pill').style.display='none'">
       </div>
     </div>
   </header>
