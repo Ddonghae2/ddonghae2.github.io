@@ -160,6 +160,43 @@ html, body {
   white-space: nowrap;
 }
 
+/* Visitor counter (hits.sh — no signup, today / total) */
+.visitor-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.visitor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 10px 5px 12px;
+  color: var(--ink);
+  line-height: 1;
+  max-width: 100%;
+}
+
+.visitor-pill .visitor-cap {
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.visitor-pill img {
+  display: block;
+  height: 22px;
+  width: auto;
+  max-width: 100%;
+  border-radius: 4px;
+}
+
 /* Counter Strip */
 .counters {
   display: grid;
@@ -589,6 +626,13 @@ html, body {
       <div class="counter">
         <div class="num" id="stat-done">0</div>
         <div class="lbl">내가 응모한 건</div>
+      </div>
+    </div>
+
+    <div class="visitor-row" aria-label="방문자 수">
+      <div class="visitor-pill">
+        <span class="visitor-cap"><span aria-hidden="true">👀</span> 방문자 수</span>
+        <img src="https://hits.sh/ddonghae2.github.io.svg?view=today-total&amp;label=%EC%98%A4%EB%8A%98%20%2F%20%EC%A0%84%EC%B2%B4&amp;labelColor=116631&amp;color=facc15" alt="방문자 수 오늘 / 전체" width="104" height="20" referrerpolicy="no-referrer" onerror="this.closest('.visitor-pill').style.display='none'">
       </div>
     </div>
   </header>
