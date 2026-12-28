@@ -20,52 +20,55 @@
 <meta property="og:title" content="노로그인 무료경품 · 똥해">
 <meta property="og:description" content="회원가입·인스타 팔로우 없이 1분 만에 끝나는 최신 무료경품·설문·퀴즈 모음">
 <meta property="og:locale" content="ko_KR">
-<meta name="theme-color" content="#1a0a3f">
+<meta name="theme-color" content="#dcd3ff">
+<meta name="color-scheme" content="light">
 <style>
 /*
-  테마: 블링블링 미드나잇 스파클 + 스타워즈 별빛 워프 (2026-12-28 갱신)
-  - 바탕: 딥 스페이스 방사형 그라데이션(#140933 → #050311) + <canvas id="starfield"> 반짝이는 별빛/워프
-  - 유성우: <canvas id="meteors-front"> 전체 화면 투명 오버레이(z-index: 50, pointer-events: none)로 간판·카드·글자 위를 유성이 지나감 (2.2~4.2초마다 1~2개)
-  - 상단 간판: 딥 퍼플-미드나잇 유리판 + 골드/핑크 글로우 테두리
-  - 티켓 카드·간판·궁합 박스: 약 30% 비치는 반투명 유리(rgba ~0.66–0.72 + backdrop-filter: blur)로 뒤쪽 별빛이 은은하게 비침. 글자·배지·버튼은 불투명 색상 그대로 유지
-  - 티켓 카드: 깨끗한 아이보리 유리 + 골드/로즈골드 테두리 + 은은한 광택 스침
-  - 포인트: 골드(#facc15)·로즈(#f472b6)·바이올렛(#7c3aed)
+  테마: 몽환 파스텔 갤럭시 (2026-12-28 갱신)
+  - 바탕: 소프트 라벤더(#dcd3ff) · 베이비 핑크(#ffdbe9) · 파스텔 스카이블루(#cbe9ff) · 크림(#fff5fb)이 은은하게 어우러지는 파스텔 갤럭시 그라데이션 + <canvas id="starfield"> 반짝이는 별빛/워프
+  - 유성우: <canvas id="meteors-front"> 전체 화면 투명 오버레이(z-index: 50, pointer-events: none)로 간판·카드·글자 위를 느린 유성이 지나감 (2.8~4.8초마다 1~2개 · 속도 320~480px/s · 수명 2.0~3.2초)
+  - 별빛: 화이트/골드/라벤더/핑크 펄(진주빛) 반짝이 별 + 4갈래 십자 광채 (밝은 파스텔 바탕에서도 보이도록 색감·대비 조정)
+  - 상단 간판: 파스텔 라벤더-핑크 유리판 + 진한 플럼/인디고 글씨(#342352)
+  - 티켓 카드·간판·궁합 박스·검색/필터: 약 30% 비치는 반투명 유리(rgba ~0.62–0.82 + backdrop-filter: blur)로 뒤쪽 별빛이 은은하게 비침
+  - 티켓 카드: 프로스트 화이트-펄 유리(rgba(255,253,255,0.72)) + 파스텔 골드/라벤더 테두리 + 은은한 광택 스침
+  - 포인트: 라벤더·로즈·버터옐로우·민트 파스텔 + 진한 플럼 글씨
   배치: 상단 간판(우측 최상단 방문자 카운터) + 실시간 카운터 + 절취선 경품 티켓 그리드.
 */
 
 :root {
-  --bg: #1a0a3f;
-  --bg-deep: #14082f;
-  --bg-dot: rgba(255, 255, 255, 0.06);
-  --notch: rgba(10, 5, 30, 0.80);
-  --surface: #fffdf5;
-  --surface-alt: #f6f0e2;
-  --ink: #1c1233;
-  --ink-muted: #55446e;
-  --line: #e6d9c2;
-  --accent: #facc15;
-  --accent-ink: #1a1600;
-  --stamp: #e11d48;
-  --ok: #6d28d9;
-  --ok-bg: rgba(241, 230, 255, 0.84);
-  --warn: #b45309;
-  --warn-bg: rgba(254, 243, 199, 0.86);
-  --honey-bg: rgba(255, 243, 196, 0.88);
+  color-scheme: light;
+  --bg: #dcd3ff;
+  --bg-deep: #c9b8f5;
+  --bg-dot: rgba(120, 90, 170, 0.08);
+  --notch: rgba(214, 202, 240, 0.92);
+  --surface: #fff5fb;
+  --surface-alt: #fbeef8;
+  --ink: #342352;
+  --ink-muted: #5f5186;
+  --line: #dcc8ea;
+  --accent: #ffe27a;
+  --accent-ink: #3a2a0c;
+  --stamp: #b8336d;
+  --ok: #5b3fb8;
+  --ok-bg: rgba(232, 224, 255, 0.88);
+  --warn: #8a4b06;
+  --warn-bg: rgba(255, 243, 205, 0.90);
+  --honey-bg: rgba(255, 240, 196, 0.92);
   --honey-ink: #7a4a00;
   --honey-line: #f2c94c;
-  --honey-star: #f59e0b;
-  --honey-off: #d9c9a3;
-  --chip-bg: rgba(26, 10, 69, 0.50);
-  --chip-ink: #fffdf5;
-  --chip-active-bg: #facc15;
-  --chip-active-ink: #1a1600;
-  --shadow: 0 6px 0 rgba(8, 3, 24, 0.45);
+  --honey-star: #e59a0a;
+  --honey-off: #d6c4a3;
+  --chip-bg: rgba(255, 255, 255, 0.60);
+  --chip-ink: #342352;
+  --chip-active-bg: #c9b4ff;
+  --chip-active-ink: #24143f;
+  --shadow: 0 6px 0 rgba(150, 120, 200, 0.22);
   --radius: 16px;
-  /* ── 30% 반투명 유리(글래스모피즘) 토큰 ── */
-  --glass-tint: rgba(255, 250, 240, 0.72);
-  --glass-tint-strong: rgba(255, 250, 240, 0.82);
-  --glass-tint-alt: rgba(246, 240, 226, 0.62);
-  --glass-sheen: rgba(255, 255, 255, 0.34);
+  /* ── 30% 반투명 유리(글래스모피즘) 토큰 — 프로스트 화이트-펄 유리 ── */
+  --glass-tint: rgba(255, 253, 255, 0.72);
+  --glass-tint-strong: rgba(255, 253, 255, 0.82);
+  --glass-tint-alt: rgba(255, 246, 252, 0.62);
+  --glass-sheen: rgba(255, 255, 255, 0.50);
   --glass-blur: blur(6px) saturate(130%);
   --glass-blur-panel: blur(7px) saturate(135%);
   --glass-blur-chip: blur(6px) saturate(125%);
@@ -74,46 +77,13 @@
 /* 유리 필터를 지원하지 않는 브라우저: 별빛이 살짝만 비치는 고불투명 폴백 */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root {
-    --glass-tint: rgba(255, 250, 240, 0.86);
-    --glass-tint-strong: rgba(255, 250, 240, 0.92);
-    --glass-tint-alt: rgba(246, 240, 226, 0.80);
+    --glass-tint: rgba(255, 253, 255, 0.88);
+    --glass-tint-strong: rgba(255, 253, 255, 0.94);
+    --glass-tint-alt: rgba(255, 246, 252, 0.82);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c0522;
-    --bg-deep: #0a0420;
-    --bg-dot: rgba(255, 255, 255, 0.04);
-    --notch: rgba(8, 4, 24, 0.80);
-    --surface: #1b1140;
-    --surface-alt: #251857;
-    --ink: #fbf3ff;
-    --ink-muted: #c3b0e6;
-    --line: #4b2f8f;
-    --accent: #fde047;
-    --accent-ink: #191500;
-    --stamp: #fb7185;
-    --ok: #d8b4fe;
-    --ok-bg: rgba(46, 26, 99, 0.80);
-    --warn: #fcd34d;
-    --warn-bg: rgba(69, 49, 9, 0.80);
-    --honey-bg: rgba(69, 49, 9, 0.82);
-    --honey-ink: #fcd34d;
-    --honey-line: #8a6a1a;
-    --honey-star: #fbbf24;
-    --honey-off: #7a6530;
-    --chip-bg: rgba(13, 6, 40, 0.55);
-    --chip-ink: #f7f0ff;
-    --chip-active-bg: #fde047;
-    --chip-active-ink: #191500;
-    --shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
-    --glass-tint: rgba(27, 17, 64, 0.68);
-    --glass-tint-strong: rgba(27, 17, 64, 0.80);
-    --glass-tint-alt: rgba(37, 24, 87, 0.58);
-    --glass-sheen: rgba(255, 255, 255, 0.10);
-  }
-}
+/* 파스텔 테마는 시스템 다크 모드에서도 동일한 파스텔 톤을 유지한다 (별도 다크 오버라이드 없음) */
 
 * { box-sizing: border-box; }
 
@@ -127,17 +97,18 @@ html, body {
   overflow-x: hidden;
 }
 
-html { background-color: #050311; }
+html { background-color: #e7dcff; }
 
-/* 스타워즈 별빛 우주 바탕: 딥 스페이스 방사형 그라데이션(#140933 → #050311) + 은은한 성운 글로우 */
+/* 몽환 파스텔 갤럭시 바탕: 소프트 라벤더(#dcd3ff) · 베이비 핑크(#ffdbe9) · 파스텔 스카이블루(#cbe9ff) · 크림(#fff5fb) 그라데이션 + 은은한 성운 글로우 */
 body {
   position: relative;
-  background-color: #050311;
+  background-color: #e7dcff;
   background-image:
-    radial-gradient(900px 620px at 12% 6%, rgba(124, 58, 237, 0.30), transparent 64%),
-    radial-gradient(820px 560px at 90% 12%, rgba(236, 72, 153, 0.16), transparent 66%),
-    radial-gradient(900px 640px at 50% 108%, rgba(76, 29, 149, 0.42), transparent 68%),
-    radial-gradient(1100px 820px at 50% 44%, #140933 0%, #0b0524 44%, #050311 78%);
+    radial-gradient(900px 620px at 12% 6%, rgba(220, 211, 255, 0.92), transparent 64%),
+    radial-gradient(820px 560px at 88% 10%, rgba(255, 219, 233, 0.88), transparent 66%),
+    radial-gradient(900px 640px at 20% 96%, rgba(203, 233, 255, 0.82), transparent 68%),
+    radial-gradient(900px 640px at 84% 92%, rgba(255, 245, 251, 0.90), transparent 68%),
+    linear-gradient(160deg, #dcd3ff 0%, #ffe0ec 36%, #d3e9ff 70%, #fff5fb 100%);
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
@@ -176,22 +147,22 @@ body {
   padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
 }
 
-/* Header Signboard — 딥 퍼플-미드나잇 유리판 + 골드/핑크 글로우 테두리 */
+/* Header Signboard — 파스텔 라벤더-핑크 유리판 + 골드/로즈 소프트 글로우 테두리 */
 .signboard {
   background:
-    radial-gradient(620px 180px at 12% 0%, rgba(244, 114, 182, 0.28), transparent 70%),
-    radial-gradient(520px 200px at 100% 100%, rgba(250, 204, 21, 0.20), transparent 72%),
-    linear-gradient(150deg, rgba(26, 10, 69, 0.72) 0%, rgba(42, 16, 99, 0.66) 42%, rgba(60, 22, 119, 0.64) 68%, rgba(25, 8, 64, 0.72) 100%);
+    radial-gradient(620px 180px at 12% 0%, rgba(255, 219, 233, 0.50), transparent 70%),
+    radial-gradient(520px 200px at 100% 100%, rgba(203, 233, 255, 0.42), transparent 72%),
+    linear-gradient(150deg, rgba(255, 245, 255, 0.72) 0%, rgba(238, 226, 255, 0.64) 42%, rgba(255, 226, 240, 0.62) 68%, rgba(255, 250, 253, 0.72) 100%);
   -webkit-backdrop-filter: blur(7px) saturate(135%);
   backdrop-filter: blur(7px) saturate(135%);
-  border: 3px solid var(--accent);
+  border: 3px solid rgba(255, 222, 138, 0.95);
   border-radius: 22px;
   padding: 18px 18px 16px;
   box-shadow:
-    0 0 0 1px rgba(251, 113, 133, 0.60),
-    0 0 26px rgba(236, 72, 153, 0.45),
-    0 0 56px rgba(250, 204, 21, 0.22),
-    0 10px 28px rgba(5, 2, 18, 0.55);
+    0 0 0 1px rgba(190, 160, 240, 0.55),
+    0 0 26px rgba(214, 190, 255, 0.55),
+    0 0 56px rgba(255, 200, 224, 0.40),
+    0 10px 28px rgba(120, 90, 170, 0.20);
   position: relative;
 }
 
@@ -214,11 +185,11 @@ body {
   width: 54px;
   height: 54px;
   border-radius: 16px;
-  background: linear-gradient(145deg, #fff3b0 0%, #facc15 42%, #fb7185 100%);
-  border: 2.5px solid #fff8dc;
+  background: linear-gradient(145deg, #fff3b0 0%, #ffd76e 42%, #ff9ec2 100%);
+  border: 2.5px solid #fffdf2;
   display: grid;
   place-items: center;
-  box-shadow: 0 0 0 2px rgba(76, 29, 149, 0.55), 0 0 20px rgba(250, 204, 21, 0.55), 0 3px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0 0 2px rgba(155, 127, 240, 0.45), 0 0 20px rgba(255, 210, 130, 0.60), 0 3px 0 rgba(120, 90, 170, 0.22);
 }
 
 .brand h1 {
@@ -226,29 +197,29 @@ body {
   font-family: "Jua", "Pretendard", sans-serif;
   font-size: clamp(23px, 5.2vw, 34px);
   line-height: 1.12;
-  color: #fffaf0;
+  color: #342352;
   letter-spacing: -0.02em;
-  text-shadow: 0 0 20px rgba(250, 204, 21, 0.38), 0 2px 0 rgba(0, 0, 0, 0.28);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75), 0 0 20px rgba(255, 210, 240, 0.55);
 }
 
 .brand p {
   margin: 4px 0 0;
   font-size: 13.5px;
-  color: #d9c8f7;
+  color: #56477d;
   line-height: 1.35;
 }
 
 .live-pill {
   flex: 0 0 auto;
-  background: rgba(250, 204, 21, 0.16);
-  color: #ffe58a;
-  border: 1.5px solid rgba(250, 204, 21, 0.70);
+  background: rgba(255, 236, 170, 0.62);
+  color: #6b3d00;
+  border: 1.5px solid rgba(240, 196, 90, 0.85);
   border-radius: 999px;
   padding: 6px 11px;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 0 14px rgba(250, 204, 21, 0.20);
+  box-shadow: 0 0 14px rgba(255, 210, 130, 0.35);
 }
 
 /* 좁은 화면: 제목이 눌리지 않게 기준 배지를 아랫줄 우측으로 */
@@ -292,23 +263,23 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(18, 8, 46, 0.72);
+  background: rgba(255, 253, 255, 0.72);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
-  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  border: 1.5px solid rgba(190, 160, 240, 0.60);
   border-radius: 999px;
   padding: 5px 10px 5px 12px;
-  color: #fff7e0;
+  color: #342352;
   line-height: 1;
   max-width: 100%;
-  box-shadow: 0 0 16px rgba(244, 114, 182, 0.24);
+  box-shadow: 0 0 16px rgba(255, 200, 228, 0.40);
 }
 
 .visitor-pill .visitor-cap {
   font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
-  color: #ffe58a;
+  color: #5b3fb8;
 }
 
 .visitor-pill img {
@@ -328,29 +299,32 @@ body {
 }
 
 .counter {
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.46);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
-  border: 1.5px solid rgba(250, 204, 21, 0.38);
+  border: 1.5px solid rgba(190, 160, 240, 0.52);
   border-radius: 12px;
   padding: 9px 10px;
   text-align: center;
   min-width: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.60);
 }
+.counter:nth-child(1) { background: rgba(228, 218, 255, 0.55); border-color: rgba(170, 145, 240, 0.55); }
+.counter:nth-child(2) { background: rgba(255, 224, 236, 0.55); border-color: rgba(245, 160, 200, 0.55); }
+.counter:nth-child(3) { background: rgba(206, 236, 255, 0.55); border-color: rgba(140, 195, 245, 0.55); }
 
 .counter .num {
   font-family: "Barlow Condensed", "Jua", sans-serif;
   font-size: 24px;
   font-weight: 800;
   line-height: 1.05;
-  color: #fff6d6;
-  text-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+  color: #4b2f8f;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.70);
 }
 
 .counter .lbl {
   font-size: 11.5px;
-  color: #cdbcf0;
+  color: #5c4d82;
   margin-top: 3px;
   font-weight: 600;
 }
@@ -375,7 +349,7 @@ body {
   min-width: 0;
   height: 46px;
   border-radius: 14px;
-  border: 2px solid rgba(250, 204, 21, 0.45);
+  border: 2px solid rgba(190, 160, 240, 0.55);
   background: var(--glass-tint-strong);
   -webkit-backdrop-filter: var(--glass-blur-chip);
   backdrop-filter: var(--glass-blur-chip);
@@ -384,18 +358,18 @@ body {
   font-size: 15px;
   padding: 0 14px;
   outline: none;
-  box-shadow: 0 4px 16px rgba(5, 2, 18, 0.30);
+  box-shadow: 0 4px 16px rgba(120, 90, 170, 0.16);
 }
 
 .search-input:focus {
-  border-color: var(--accent);
+  border-color: #9b7ff0;
 }
 
 .sort-select {
   flex: 0 0 auto;
   height: 46px;
   border-radius: 14px;
-  border: 2px solid rgba(250, 204, 21, 0.45);
+  border: 2px solid rgba(190, 160, 240, 0.55);
   background: var(--glass-tint-strong);
   -webkit-backdrop-filter: var(--glass-blur-chip);
   backdrop-filter: var(--glass-blur-chip);
@@ -405,7 +379,7 @@ body {
   font-weight: 700;
   padding: 0 12px;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(5, 2, 18, 0.30);
+  box-shadow: 0 4px 16px rgba(120, 90, 170, 0.16);
 }
 
 .chip-scroll {
@@ -423,7 +397,7 @@ body {
   min-height: 44px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1.5px solid rgba(250, 204, 21, 0.40);
+  border: 1.5px solid rgba(190, 160, 240, 0.52);
   background: var(--chip-bg);
   -webkit-backdrop-filter: var(--glass-blur-chip);
   backdrop-filter: var(--glass-blur-chip);
@@ -435,12 +409,21 @@ body {
   transition: transform 0.1s ease, background 0.15s ease;
 }
 
+/* 파스텔 필터 칩 색 (라벤더·로즈·버터·스카이·민트·피치) */
+.chip:not(.active):nth-child(1) { background: rgba(228, 218, 255, 0.70); border-color: rgba(170, 145, 240, 0.55); }
+.chip:not(.active):nth-child(2) { background: rgba(255, 222, 235, 0.72); border-color: rgba(245, 160, 200, 0.58); }
+.chip:not(.active):nth-child(3) { background: rgba(255, 240, 184, 0.74); border-color: rgba(236, 196, 96, 0.62); }
+.chip:not(.active):nth-child(4) { background: rgba(206, 233, 255, 0.72); border-color: rgba(140, 195, 245, 0.60); }
+.chip:not(.active):nth-child(5) { background: rgba(208, 245, 230, 0.72); border-color: rgba(126, 210, 180, 0.58); }
+.chip:not(.active):nth-child(6) { background: rgba(255, 228, 214, 0.72); border-color: rgba(240, 176, 140, 0.58); }
+
 .chip:active { transform: scale(0.95); }
 
 .chip.active {
   background: var(--chip-active-bg);
   color: var(--chip-active-ink);
-  border-color: var(--chip-active-bg);
+  border-color: #9b7ff0;
+  box-shadow: 0 0 14px rgba(182, 158, 255, 0.50);
 }
 
 /* Ticket Grid */
@@ -465,17 +448,17 @@ body {
 
 .ticket {
   background:
-    linear-gradient(158deg, var(--glass-sheen) 0%, rgba(255, 255, 255, 0.05) 34%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(158deg, var(--glass-sheen) 0%, rgba(255, 255, 255, 0.10) 34%, rgba(255, 255, 255, 0) 58%),
     var(--glass-tint);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border-radius: var(--radius);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 6px 0 rgba(10, 4, 30, 0.42), 0 12px 26px rgba(8, 2, 26, 0.35), 0 0 0 1px rgba(244, 114, 182, 0.30), 0 0 22px rgba(250, 204, 21, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.70), 0 6px 0 rgba(150, 120, 200, 0.22), 0 12px 26px rgba(120, 90, 170, 0.16), 0 0 0 1px rgba(190, 160, 240, 0.45), 0 0 22px rgba(255, 200, 228, 0.35);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   position: relative;
-  border: 2px solid rgba(250, 204, 21, 0.75);
+  border: 2px solid rgba(255, 214, 130, 0.85);
   transition: opacity 0.2s ease, transform 0.12s ease;
   min-width: 0;
 }
@@ -487,7 +470,7 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.55) 47%, rgba(255, 240, 200, 0.35) 52%, transparent 62%);
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.75) 47%, rgba(255, 240, 200, 0.50) 52%, transparent 62%);
   background-size: 260% 100%;
   background-repeat: no-repeat;
   background-position: 0% 0;
@@ -533,9 +516,9 @@ body {
 }
 
 .dday.urgent {
-  background: rgba(254, 226, 226, 0.86);
-  color: #b91c1c;
-  border-color: #fca5a5;
+  background: rgba(255, 214, 228, 0.90);
+  color: #a8204c;
+  border-color: #f59ab8;
 }
 
 .tags {
@@ -719,21 +702,21 @@ body {
   font-weight: 600;
 }
 
-/* Footer note */
+/* Footer note — 파스텔 라벤더 유리 */
 .footer-box {
   margin-top: 22px;
-  background: rgba(20, 8, 47, 0.68);
+  background: rgba(236, 226, 255, 0.72);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  color: #efe7ff;
+  color: #3d2d63;
   border-radius: 16px;
   padding: 14px 16px;
   font-size: 12.5px;
   line-height: 1.55;
-  border: 1px solid rgba(250, 204, 21, 0.35);
-  box-shadow: 0 0 24px rgba(124, 58, 237, 0.25);
+  border: 1px solid rgba(190, 160, 240, 0.55);
+  box-shadow: 0 0 24px rgba(203, 180, 250, 0.35);
 }
-.footer-box strong { color: var(--accent); }
+.footer-box strong { color: #5b3fb8; }
 .footer-actions {
   margin-top: 10px;
   display: flex;
@@ -790,30 +773,30 @@ body {
   font-size: 12px;
   font-weight: 600;
   line-height: 1.5;
-  color: #d9c8f7;
+  color: #56477d;
 }
-.honey-guide strong { color: #ffe58a; }
+.honey-guide strong { color: #5b3fb8; }
 
-/* ── 🍀 오늘의 경품 궁합 · 당첨 기운 뽑기 ── */
+/* ── 🍀 오늘의 경품 궁합 · 당첨 기운 뽑기 — 파스텔 피치-라벤더 유리 ── */
 .luck-box {
   margin-top: 16px;
   position: relative;
   overflow: hidden;
   padding: 14px 16px 15px;
   border-radius: 18px;
-  border: 2px solid rgba(250, 204, 21, 0.78);
+  border: 2px solid rgba(255, 214, 150, 0.88);
   background:
-    radial-gradient(420px 130px at 0% 0%, rgba(244, 114, 182, 0.28), transparent 70%),
-    radial-gradient(360px 130px at 100% 100%, rgba(250, 204, 21, 0.18), transparent 70%),
-    linear-gradient(150deg, rgba(26, 10, 69, 0.72) 0%, rgba(42, 16, 99, 0.66) 46%, rgba(60, 22, 119, 0.64) 72%, rgba(25, 8, 64, 0.72) 100%);
+    radial-gradient(420px 130px at 0% 0%, rgba(255, 219, 233, 0.55), transparent 70%),
+    radial-gradient(360px 130px at 100% 100%, rgba(220, 211, 255, 0.55), transparent 70%),
+    linear-gradient(150deg, rgba(255, 246, 250, 0.72) 0%, rgba(255, 233, 240, 0.64) 46%, rgba(232, 222, 255, 0.64) 72%, rgba(255, 250, 253, 0.72) 100%);
   -webkit-backdrop-filter: var(--glass-blur-panel);
   backdrop-filter: var(--glass-blur-panel);
   box-shadow:
-    0 0 0 1px rgba(251, 113, 133, 0.45),
-    0 0 22px rgba(236, 72, 153, 0.32),
-    0 0 40px rgba(250, 204, 21, 0.14),
-    0 8px 20px rgba(5, 2, 18, 0.45);
-  color: #fff7e6;
+    0 0 0 1px rgba(190, 160, 240, 0.45),
+    0 0 22px rgba(255, 190, 220, 0.40),
+    0 0 40px rgba(214, 190, 255, 0.30),
+    0 8px 20px rgba(120, 90, 170, 0.18);
+  color: #342352;
 }
 
 .luck-head {
@@ -827,15 +810,15 @@ body {
 .luck-title {
   font-family: "Jua", "Pretendard", sans-serif;
   font-size: 18px;
-  color: #ffe58a;
+  color: #4b2f8f;
   letter-spacing: -0.01em;
-  text-shadow: 0 0 16px rgba(250, 204, 21, 0.40);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
 .luck-note {
   font-size: 11.5px;
   font-weight: 600;
-  color: #cdbcf0;
+  color: #5f5186;
 }
 
 .luck-tabs {
@@ -849,9 +832,9 @@ body {
   min-height: 40px;
   padding: 0 13px;
   border-radius: 999px;
-  border: 1.5px solid rgba(250, 204, 21, 0.48);
-  background: rgba(255, 255, 255, 0.10);
-  color: #fff7e6;
+  border: 1.5px solid rgba(190, 160, 240, 0.55);
+  background: rgba(255, 255, 255, 0.55);
+  color: #342352;
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 800;
@@ -860,10 +843,10 @@ body {
 }
 .luck-tab:active { transform: scale(0.96); }
 .luck-tab.active {
-  background: linear-gradient(135deg, #fde047 0%, #facc15 45%, #fb7185 100%);
-  color: #2a1063;
+  background: linear-gradient(135deg, #ffe27a 0%, #ffd1e5 100%);
+  color: #342352;
   border-color: transparent;
-  box-shadow: 0 0 16px rgba(250, 204, 21, 0.50);
+  box-shadow: 0 0 16px rgba(255, 190, 220, 0.55);
 }
 
 .luck-result {
@@ -876,41 +859,41 @@ body {
 
 .luck-empty {
   width: 100%;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.50);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
-  border: 1.5px dashed rgba(250, 204, 21, 0.38);
+  border: 1.5px dashed rgba(170, 145, 235, 0.65);
   border-radius: 14px;
   padding: 12px 14px;
   font-size: 13px;
   font-weight: 700;
-  color: #e5d8ff;
+  color: #56477d;
 }
 
 .luck-score {
   flex: 1 1 220px;
   min-width: 0;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.50);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
-  border: 1.5px solid rgba(250, 204, 21, 0.38);
+  border: 1.5px solid rgba(190, 160, 240, 0.50);
   border-radius: 14px;
   padding: 10px 12px 11px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.60);
 }
 
 .luck-percent {
   font-size: 13px;
   font-weight: 700;
-  color: #d9c8f7;
+  color: #56477d;
   line-height: 1.3;
 }
 .luck-percent strong {
   font-family: "Barlow Condensed", "Jua", sans-serif;
   font-size: 30px;
   font-weight: 800;
-  color: #ffe066;
-  text-shadow: 0 0 16px rgba(250, 204, 21, 0.55);
+  color: #5b3fb8;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.80);
   margin-left: 2px;
 }
 
@@ -918,7 +901,7 @@ body {
   margin-top: 3px;
   font-size: 13.5px;
   font-weight: 800;
-  color: #fff7e6;
+  color: #342352;
   line-height: 1.4;
 }
 
@@ -926,15 +909,15 @@ body {
   margin-top: 8px;
   height: 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(120, 90, 170, 0.16);
   overflow: hidden;
 }
 .luck-bar i {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #fb7185 0%, #f472b6 35%, #facc15 100%);
-  box-shadow: 0 0 12px rgba(250, 204, 21, 0.65);
+  background: linear-gradient(90deg, #ff9ec6 0%, #c9b4ff 50%, #ffe27a 100%);
+  box-shadow: 0 0 12px rgba(255, 190, 220, 0.55);
   transition: width 0.45s ease;
 }
 
@@ -942,7 +925,7 @@ body {
   margin-top: 7px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #b8a4dd;
+  color: #6b5a8e;
 }
 
 .luck-pick {
@@ -953,15 +936,15 @@ body {
   gap: 2px;
   padding: 10px 13px 11px;
   border-radius: 14px;
-  border: 2px solid rgba(250, 204, 21, 0.85);
+  border: 2px solid rgba(255, 214, 130, 0.90);
   background:
-    linear-gradient(158deg, var(--glass-sheen) 0%, rgba(255, 255, 255, 0.05) 34%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(158deg, var(--glass-sheen) 0%, rgba(255, 255, 255, 0.10) 34%, rgba(255, 255, 255, 0) 58%),
     var(--glass-tint);
   -webkit-backdrop-filter: blur(5px) saturate(130%);
   backdrop-filter: blur(5px) saturate(130%);
   color: var(--ink);
   text-decoration: none;
-  box-shadow: 0 4px 0 rgba(10, 4, 30, 0.35), 0 0 18px rgba(250, 204, 21, 0.16);
+  box-shadow: 0 4px 0 rgba(150, 120, 200, 0.20), 0 0 18px rgba(255, 200, 228, 0.35);
   transition: transform 0.1s ease;
 }
 .luck-pick:active { transform: scale(0.985); }
@@ -1027,7 +1010,7 @@ body {
     <div class="visitor-row" aria-label="방문자 수">
       <div class="visitor-pill">
         <span class="visitor-cap"><span aria-hidden="true">👀</span> 방문자 수</span>
-        <img src="https://hits.sh/ddonghae2.github.io.svg?view=today-total&amp;label=%EC%98%A4%EB%8A%98%20%2F%20%EC%A0%84%EC%B2%B4&amp;labelColor=4c1d95&amp;color=facc15" alt="방문자 수 오늘 / 전체" width="104" height="20" referrerpolicy="no-referrer" onerror="this.closest('.visitor-pill').style.display='none'">
+        <img src="https://hits.sh/ddonghae2.github.io.svg?view=today-total&amp;label=%EC%98%A4%EB%8A%98%20%2F%20%EC%A0%84%EC%B2%B4&amp;labelColor=8b5cf6&amp;color=f9a8d4" alt="방문자 수 오늘 / 전체" width="104" height="20" referrerpolicy="no-referrer" onerror="this.closest('.visitor-pill').style.display='none'">
       </div>
     </div>
 
@@ -1780,10 +1763,10 @@ sortEl.addEventListener("change", render);
 render();
 </script>
 <script>
-/* ── 스타워즈 별빛 필드 ──
-   · 깊은 우주 위에서 별들이 개별적으로 0.05 ↔ 1.0 반짝임
+/* ── 파스텔 갤럭시 별빛 필드 ──
+   · 밝은 파스텔 바탕 위에서 별들이 개별적으로 0.05 ↔ 1.0 반짝임
    · 중심에서 바깥으로 아주 천천히 다가오는 원근감 워프 드리프트
-   · 밝은 별은 4갈래 십자 광채 + 은은한 글로우 (화이트·연골드·연하늘·연핑크)
+   · 밝은 별은 4갈래 십자 광채 + 은은한 글로우 (화이트·골드·라벤더·핑크 펄)
    · 유성우는 아래 #meteors-front 전면 오버레이 캔버스에서 따로 그림
    · prefers-reduced-motion: reduce → 움직임 없이 정적 별자리만 */
 (function () {
@@ -1796,12 +1779,19 @@ render();
   var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   var reduceMotion = !!(mq && mq.matches);
 
-  // 별빛 팔레트: 화이트 · 연골드 · 연하늘 · 연핑크
+  // 별빛 팔레트(파스텔 바탕용): 펄 화이트 · 펄 골드 · 펄 라벤더 · 펄 핑크
   var PALETTE = [
-    [255, 255, 255],
-    [255, 233, 176],
-    [191, 227, 255],
-    [255, 201, 227]
+    [255, 255, 255],   // 펄 화이트
+    [226, 168, 72],    // 펄 골드
+    [156, 128, 240],   // 펄 라벤더
+    [236, 126, 186]    // 펄 핑크
+  ];
+  // 별 뒤에 깔리는 은은한 헤일로/광채 색 (밝은 바탕에서도 또렷하게 보이도록 색감·대비 조정)
+  var HALO = [
+    [186, 154, 246],   // 화이트 별 → 라벤더 헤일로
+    [255, 212, 128],   // 골드 글로우
+    [206, 186, 255],   // 라벤더 글로우
+    [255, 196, 226]    // 핑크 글로우
   ];
 
   var W = 0, H = 0, DPR = 1, cx = 0, cy = 0, maxR = 0;
@@ -1951,9 +1941,9 @@ render();
     } else {
       var sz = s.size * (0.5 + 2.0 * Math.pow(near, 1.45));
       var rgb = PALETTE[s.color];
-      if (near > 0.5) {
+      if (near > 0.45 || s.color === 0) {
         var g2 = sz * 5.5;
-        ctx.globalAlpha = alpha * 0.32;
+        ctx.globalAlpha = alpha * 0.42;
         ctx.drawImage(glowSprites[s.color], px - g2 / 2, py - g2 / 2, g2, g2);
       }
       ctx.globalAlpha = alpha;
@@ -1980,7 +1970,7 @@ render();
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, W, H);
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = "source-over";
     for (var i = 0; i < stars.length; i++) {
       var next = drawStar(stars[i], true, dt);
       if (next) stars[i] = next;
@@ -1993,7 +1983,7 @@ render();
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, W, H);
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = "source-over";
     for (var i = 0; i < stars.length; i++) drawStar(stars[i], false, 0);
     ctx.globalAlpha = 1;
   }
@@ -2047,8 +2037,8 @@ render();
   }
 
   for (var i = 0; i < PALETTE.length; i++) {
-    glowSprites.push(makeGlowSprite(PALETTE[i]));
-    flareSprites.push(makeFlareSprite(PALETTE[i]));
+    glowSprites.push(makeGlowSprite(HALO[i]));
+    flareSprites.push(makeFlareSprite(i === 0 ? HALO[0] : PALETTE[i]));
   }
   if (mq) {
     if (mq.addEventListener) mq.addEventListener("change", onMotionChange);
@@ -2064,8 +2054,9 @@ render();
 /* ── ☄️ 전체 화면 유성우 오버레이 (#meteors-front) ──
    · 간판·카드·글자 위(z-index: 50)를 유성이 지나가도록 별도 투명 캔버스에 그림 (clearRect → 배경 완전 투명)
    · pointer-events: none → 클릭·스크롤·선택 방해 0
-   · 첫 로드 후 0.35초에 첫 유성 1개가 바로 지나가고, 이후 2.2~4.2초마다 1~2개씩 대각선으로 떨어짐
-   · 화이트 머리 + 연골드/연핑크/연하늘 그라데이션 꼬리(alpha 0.85 → 0) + 은은한 잔광
+   · 첫 로드 후 0.45초에 첫 유성 1개가 바로 지나가고, 이후 2.8~4.8초마다 1~2개씩 대각선으로 천천히 떨어짐
+   · 속도 320~480px/s, 수명 2.0~3.2초 — 길고 우아하게 화면을 가로지르며 서서히 사라짐
+   · 진주 화이트 머리 + 파스텔 핑크·라벤더·스카이블루·소프트 골드 그라데이션 꼬리 + 은은한 잔광
    · prefers-reduced-motion: reduce → 유성우 멈춤(캔버스 비움) */
 (function () {
   "use strict";
@@ -2077,17 +2068,18 @@ render();
   var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   var reduceMotion = !!(mq && mq.matches);
 
-  // 꼬리 색: 연골드 · 연핑크 · 연하늘
+  // 꼬리 색: 파스텔 핑크 · 라벤더 · 스카이블루 · 소프트 골드
   var TINTS = [
-    [255, 233, 176],
-    [255, 214, 236],
-    [191, 227, 255]
+    [244, 152, 200],   // 파스텔 핑크
+    [182, 160, 250],   // 파스텔 라벤더
+    [126, 198, 255],   // 파스텔 스카이블루
+    [246, 204, 122]    // 소프트 골드
   ];
 
   var W = 0, H = 0, DPR = 1;
   var meteors = [];
   var pending = [];          // 같은 물결에서 조금 늦게 떨어질 두 번째 유성
-  var nextWaveAt = 0.35;     // 첫 유성은 로드 직후 0.35초에 바로
+  var nextWaveAt = 0.45;     // 첫 유성은 로드 직후 0.45초에 바로
   var firstWaveDone = false;
   var elapsed = 0;
   var lastTime = 0;
@@ -2113,18 +2105,18 @@ render();
       sx = rand(0.66 * W, 1.06 * W);
     }
     var ang = rand(0.18 * Math.PI, 0.30 * Math.PI); // 수평에서 약 32°~54° 대각선 낙하
-    var speed = rand(680, 1000);
+    var speed = rand(320, 480);
     var dirX = (fromLeft ? 1 : -1) * Math.cos(ang);
     var dirY = Math.sin(ang);
     var sy = quickStart ? rand(0.02 * H, 0.18 * H) : rand(-0.08 * H, 0.22 * H);
-    var tintIdx = Math.random() < 0.5 ? 0 : (Math.random() < 0.5 ? 1 : 2);
+    var tintIdx = Math.floor(Math.random() * TINTS.length);
     return {
       x: sx, y: sy,
       vx: dirX * speed, vy: dirY * speed,
-      len: rand(190, 330),
+      len: rand(220, 370),
       width: rand(2.2, 3.1),
       tint: TINTS[tintIdx],
-      life: rand(1.05, 1.65),
+      life: rand(2.0, 3.2),
       age: 0
     };
   }
@@ -2135,7 +2127,7 @@ render();
       // 45% 확률로 같은 물결에서 0.15~0.55초 뒤 두 번째 유성
       pending.push({ at: elapsed + rand(0.15, 0.55) });
     }
-    nextWaveAt = elapsed + rand(2.2, 4.2);
+    nextWaveAt = elapsed + rand(2.8, 4.8);
   }
 
   function drawMeteor(m, fade) {
@@ -2145,17 +2137,17 @@ render();
     var tailY = m.y - uy * m.len;
     var tr = m.tint[0], tg = m.tint[1], tb = m.tint[2];
 
-    // 1) 꼬리: 화이트 머리(최대 alpha 0.85) → 연한 색 → 끝은 완전 투명(0)
+    // 1) 꼬리: 진주 화이트 머리(최대 alpha 0.92) → 파스텔 색 → 끝은 완전 투명(0)
     var grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-    grad.addColorStop(0, "rgba(255,255,255," + (0.85 * fade).toFixed(3) + ")");
-    grad.addColorStop(0.16, "rgba(" + tr + "," + tg + "," + tb + "," + (0.58 * fade).toFixed(3) + ")");
-    grad.addColorStop(0.5, "rgba(" + tr + "," + tg + "," + tb + "," + (0.22 * fade).toFixed(3) + ")");
+    grad.addColorStop(0, "rgba(255,252,255," + (0.92 * fade).toFixed(3) + ")");
+    grad.addColorStop(0.16, "rgba(" + tr + "," + tg + "," + tb + "," + (0.72 * fade).toFixed(3) + ")");
+    grad.addColorStop(0.5, "rgba(" + tr + "," + tg + "," + tb + "," + (0.32 * fade).toFixed(3) + ")");
     grad.addColorStop(1, "rgba(" + tr + "," + tg + "," + tb + ",0)");
 
     // 은은한 바깥 잔광 (넓고 흐리게)
     ctx.strokeStyle = grad;
     ctx.lineCap = "round";
-    ctx.globalAlpha = 0.45;
+    ctx.globalAlpha = 0.30;
     ctx.lineWidth = m.width * 3.6;
     ctx.beginPath();
     ctx.moveTo(m.x, m.y);
@@ -2170,21 +2162,25 @@ render();
     ctx.lineTo(tailX, tailY);
     ctx.stroke();
 
-    // 2) 머리 잔광: 화이트 중심 → 연한 색 → 투명
+    // 2) 머리 잔광: 진주 화이트 중심 → 파스텔 색 → 투명
     var hr = 20;
     var hg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, hr);
-    hg.addColorStop(0, "rgba(255,255,255," + (0.85 * fade).toFixed(3) + ")");
-    hg.addColorStop(0.3, "rgba(" + tr + "," + tg + "," + tb + "," + (0.40 * fade).toFixed(3) + ")");
+    hg.addColorStop(0, "rgba(255,252,255," + (0.95 * fade).toFixed(3) + ")");
+    hg.addColorStop(0.3, "rgba(" + tr + "," + tg + "," + tb + "," + (0.55 * fade).toFixed(3) + ")");
     hg.addColorStop(1, "rgba(" + tr + "," + tg + "," + tb + ",0)");
     ctx.fillStyle = hg;
     ctx.beginPath();
     ctx.arc(m.x, m.y, hr, 0, Math.PI * 2);
     ctx.fill();
 
-    // 3) 머리 별: 또렷한 화이트 코어
-    ctx.fillStyle = "rgba(255,255,255," + (0.95 * fade).toFixed(3) + ")";
+    // 3) 머리 별: 파스텔 림 + 진주 화이트 코어
+    ctx.fillStyle = "rgba(" + tr + "," + tg + "," + tb + "," + (0.85 * fade).toFixed(3) + ")";
     ctx.beginPath();
-    ctx.arc(m.x, m.y, m.width * 1.05, 0, Math.PI * 2);
+    ctx.arc(m.x, m.y, m.width * 1.7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,252,255," + (0.98 * fade).toFixed(3) + ")";
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, m.width * 0.95, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -2213,7 +2209,7 @@ render();
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, W, H);   // 배경 완전 투명
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = "source-over";
 
     for (var i = meteors.length - 1; i >= 0; i--) {
       var m = meteors[i];
@@ -2276,7 +2272,7 @@ render();
     } else {
       elapsed = 0;
       firstWaveDone = false;
-      nextWaveAt = 0.35;
+      nextWaveAt = 0.45;
       resize();
       startLoop();
     }
