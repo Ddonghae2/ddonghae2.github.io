@@ -1031,7 +1031,7 @@ body {
           <p>회원가입·인스타 팔로우 없이 1분 만에 끝나는 무료경품 이벤트만 모았어요</p>
         </div>
       </div>
-      <div class="live-pill">2026.12.27 기준</div>
+      <div class="live-pill">2026.12.29 기준</div>
     </div>
 
     <div class="counters">
@@ -1476,6 +1476,576 @@ const EVENTS = [
     hint: "② - ③ - ①",
     note: "1문항 객관식 · 네이버폼",
     url: "https://form.naver.com/response/JF5JNqldAvq"
+  },
+  {
+    id: "moe-20261231",
+    host: "교육부 《행복한교육》",
+    title: "2026년 겨울호 빈칸 퀴즈",
+    prize: "모바일 상품권 · 추첨",
+    prizeValue: 10000,
+    winners: 0,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 23:59 마감",
+    announce: "당첨자 개별 안내",
+    category: "quiz",
+    hint: "사회정서",
+    note: "4자 빈칸 1문항 · 행복한교육 이벤트 팝업",
+    url: "https://happyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319"
+  },
+  {
+    id: "bpa-20261231",
+    host: "부산항만공사",
+    title: "2026년 홈페이지 만족도 조사",
+    prize: "모바일 커피쿠폰 · 20명",
+    prizeValue: 4500,
+    winners: 20,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "당첨자 개별 안내",
+    category: "survey",
+    hint: "",
+    note: "첫 방문자도 응답 가능 · 14문항 · 구글폼",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform"
+  },
+  {
+    id: "bccmovie-20261231",
+    host: "(재)영화의전당",
+    title: "2026년 고객만족도조사 (영화)",
+    prize: "영화 관람권 1인 2매 · 10명",
+    prizeValue: 20000,
+    winners: 10,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 23:59 마감",
+    announce: "당첨자 개별 안내",
+    category: "survey",
+    hint: "",
+    note: "경험없음 선택 가능 · 구글폼",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSdMjzmL66Z3vO3APTSeDnKCiEl3rDqbVsMhW_eD1CnYf5o5SQ/viewform"
+  },
+  {
+    id: "kbch-20270131",
+    host: "한국바이오안전성정보센터 《바이오세이프티》",
+    title: "27권 6호 바이오 퀴즈",
+    prize: "아메리카노 Tall · 30명",
+    prizeValue: 4500,
+    winners: 30,
+    deadline: "2027-01-31",
+    deadlineLabel: "1/31(일) 마감",
+    announce: "28권 1호 웹진 발표",
+    category: "quiz",
+    hint: "생물다양성 · 카르타헤나의정서",
+    note: "2문항 · 이메일 입력(웹진 구독 겸함) · 네이버폼",
+    url: "https://www.kbchwebzine.or.kr/272"
+  },
+  {
+    id: "spc-20261231",
+    host: "서울시자살예방센터",
+    title: "2026 10대 뉴스 올해의 사업 투표",
+    prize: "기프티콘 5,000원 · 100명",
+    prizeValue: 5000,
+    winners: 100,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "SIGNAL 1월호 · 1월 중 개별 문자",
+    category: "survey",
+    hint: "",
+    note: "부문별 1개 투표 · 구글폼",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSfIR2Hm-96_bVvwb2W-jGJmISWN6AexELEpkPXLco07bxhaMw/viewform"
+  },
+  {
+    id: "mofa-20261231",
+    host: "외교부",
+    title: "2026년 공공데이터 대국민 수요조사",
+    prize: "모바일 기프티콘 1만 원 · 50명",
+    prizeValue: 10000,
+    winners: 50,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027-01-11 발표",
+    category: "survey",
+    hint: "",
+    note: "미이용 항목 '아니오/모름' 가능 · 구글폼",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLScQ2TeN1-daJUhCVi9Ss4c9gDHqPTRHJ9nSBr27vkIeovv18g/viewform"
+  },
+  {
+    id: "vegemil-20261231",
+    host: "정식품",
+    title: "웹진 4분기 낱말 퀴즈",
+    prize: "모바일 백화점 상품권 5만 원권 · 넬보스코 쿠키 3종 세트 · GS 5,000원 (추첨)",
+    prizeValue: 50000,
+    winners: 0,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 23:59 마감",
+    announce: "2027년 1분기 웹진 발표",
+    category: "quiz",
+    hint: "담백한채소육수",
+    note: "낱말 퀴즈 · 이름·전화·이메일 입력 · 웹진",
+    url: "https://www.vegemil.co.kr/webzine/Q4_2026/event/2"
+  },
+  {
+    id: "moef-20261231",
+    host: "재정경제부",
+    title: "양극화 완화 국민 정책제안 공모",
+    prize: "문화상품권 2만 원권 · 200명",
+    prizeValue: 20000,
+    winners: 200,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 23:59 마감",
+    announce: "당첨자 개별 안내",
+    category: "survey",
+    hint: "",
+    note: "정책제안 3문항 자유작성 · 11단계 · 네이버폼",
+    url: "https://form.naver.com/response/Gd9NxO7tNxg"
+  },
+  {
+    id: "aviation-20261231",
+    host: "국립항공박물관",
+    title: "홈페이지 오픈 기념 댓글 이벤트",
+    prize: "투썸 아메리카노 · 100명",
+    prizeValue: 4500,
+    winners: 100,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 18:00 마감",
+    announce: "2027-01-06(수) 예정",
+    category: "survey",
+    hint: "",
+    note: "응원 댓글 100자 · 이름은 김** 공개 · 홈페이지",
+    url: "https://www.aviation.or.kr/kor/51/event"
+  },
+  {
+    id: "nabo-20261231",
+    host: "국회예산정책처",
+    title: "2026년 12월 재정퀴즈",
+    prize: "모바일 커피쿠폰 · 추첨",
+    prizeValue: 4500,
+    winners: 0,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "당첨자 개별 안내",
+    category: "quiz",
+    hint: "③ 2030년",
+    note: "1문항 객관식 · 이름·전화번호만 입력",
+    url: "https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020"
+  },
+  {
+    id: "edu4all1-20261231",
+    host: "서울특별시교육청",
+    title: "서울, 모두를 위한 기본교육 — EVENT01 비전퀴즈",
+    prize: "치킨·케이크·피자 등(15명) + 커피(150명)",
+    prizeValue: 20000,
+    winners: 165,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027-01-08(금) 11시",
+    category: "quiz",
+    hint: "모두를 위한 기본 교육 / 행복한 협력 교육",
+    note: "빈칸에 '기본'·'협력' 배치 · 캠페인 페이지",
+    url: "https://campaign.daum-kg.net/edu4all"
+  },
+  {
+    id: "edu4all2-20261231",
+    host: "서울특별시교육청",
+    title: "서울, 모두를 위한 기본교육 — EVENT02 교육지표 짝꿍",
+    prize: "치킨·케이크·피자 등(15명) + 커피(150명)",
+    prizeValue: 20000,
+    winners: 165,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027-01-08(금) 11시",
+    category: "quiz",
+    hint: "시작은–흥흥하게 / 기본은–탄탄하게 / 성장은–다양하게",
+    note: "문장 카드 짝맞추기 · 캠페인 페이지",
+    url: "https://campaign.daum-kg.net/edu4all"
+  },
+  {
+    id: "edu4all3-20261231",
+    host: "서울특별시교육청",
+    title: "서울, 모두를 위한 기본교육 — EVENT03 5대 정책방향",
+    prize: "치킨·케이크·피자 등(15명) + 커피(150명)",
+    prizeValue: 20000,
+    winners: 165,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027-01-08(금) 11시",
+    category: "survey",
+    hint: "전인교육(창의와 공감의 미래형 전인교육)",
+    note: "정책방향 조각 클릭 후 참여 · 캠페인 페이지",
+    url: "https://campaign.daum-kg.net/edu4all"
+  },
+  {
+    id: "nhpay-20261231",
+    host: "NH농협카드",
+    title: "NH pay × 박지훈 광고 온에어 이벤트",
+    prize: "iPhone DUO(1명) · 스탠바이미2 MAX(1명) · 스위치2(1명) · 마샬 윌렌2(20명)",
+    prizeValue: 2000000,
+    winners: 23,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "당첨자 개별 연락",
+    category: "quiz",
+    hint: "③ 46초",
+    note: "영상 속 장면 시점 맞추기 · 주소 입력",
+    url: "https://nhpay-action.kr/"
+  },
+  {
+    id: "aceetf-20261231",
+    host: "한국투자신탁운용 ACE ETF",
+    title: "ACE 미국AI TOP6 Plus 초성 퀴즈",
+    prize: "투썸 망고생 케이크(50명) · 망고주스+아메리카노(50명)",
+    prizeValue: 20000,
+    winners: 100,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027-01-07(목) ACE ETF 홈페이지",
+    category: "quiz",
+    hint: "앤트로픽",
+    note: "1문항 초성 퀴즈 · 정답 확인 후 응모",
+    url: "https://www.aceetf.co.kr/cs/notice/7544"
+  },
+  {
+    id: "seawolf-20261229",
+    host: "씨울프마린",
+    title: "1분이면 끝! 씨울프에게 바란다",
+    prize: "편의점 상품권 3,000원(30명) · 팽창식 구명조끼(2명)",
+    prizeValue: 3000,
+    winners: 32,
+    deadline: "2026-12-29",
+    deadlineLabel: "12/29(화) 23:30 마감",
+    announce: "2026-12-30(수) 개별 연락·공지",
+    category: "survey",
+    hint: "",
+    note: "구명조끼 의견 자유서술 · 네이버폼",
+    url: "https://form.naver.com/response/4uyajkjGD3r"
+  },
+  {
+    id: "moleg-20261229",
+    host: "법제처",
+    title: "2026년 알기 쉬운 입법예고 설문조사",
+    prize: "커피 기프티콘 · 10명",
+    prizeValue: 4500,
+    winners: 10,
+    deadline: "2026-12-29",
+    deadlineLabel: "12/29(화) 23:59 마감",
+    announce: "당첨자 개별 안내",
+    category: "survey",
+    hint: "",
+    note: "4문항 설문 · 경품 응모 선택 · 구글폼",
+    url: "https://forms.gle/pa7EFZL894hpsiGj8"
+  },
+  {
+    id: "tswinter-20261231",
+    host: "한국교통안전공단 《TS매거진》",
+    title: "겨울호 '오늘도 무사고' 안전수칙 퀴즈",
+    prize: "TS 여행용 파우치 · 50명",
+    prizeValue: 10000,
+    winners: 50,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027-01-05(화) 이메일 안내",
+    category: "quiz",
+    hint: "과속 · 횡단 · 몸비 · 휴식 · 벨트 · 점검",
+    note: "빈칸 6문항 · 이름·이메일 입력 · 구글폼",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform"
+  },
+  {
+    id: "gov24-20261230",
+    host: "정부24",
+    title: "2026년 정부24 개선의견 이벤트",
+    prize: "네이버페이 1만 원권 · 400명",
+    prizeValue: 10000,
+    winners: 400,
+    deadline: "2026-12-30",
+    deadlineLabel: "12/30(수) 23:59 마감",
+    announce: "2027년 1월 셋째 주 개별 안내",
+    category: "survey",
+    hint: "",
+    note: "개선의견 3개 자유작성 · 정부24 설문",
+    url: "https://intraplus.gov.kr/mngpor/otsd/surveyMng/srvyUrl.do?param=6d454e1b8902a98ce3a262f056e443932682f8aef8e9b22071cfa111b3d3db38:6c60e1d6e425c35b8af67a9d8dbe4949:lHdVIpeyQ1mgAUY%2BndvITspRZJaiHMplLsImCR3IfHAMOfs4LUqozbvhd/9CLPalD1WoqpjxokIDjcjli6WuNA=="
+  },
+  {
+    id: "airkorea-20261231",
+    host: "한국환경공단 에어코리아",
+    title: "2026년 고객만족도 조사",
+    prize: "GS25 모바일 상품권 5,000원 · 200명",
+    prizeValue: 5000,
+    winners: 200,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027-01-08(금) 예정(비공식)",
+    category: "survey",
+    hint: "",
+    note: "홈페이지 팝업 설문 · AI 참여 고지 문항 있음",
+    url: "https://www.airkorea.or.kr/web/eventPopup"
+  },
+  {
+    id: "gunsan-20261231",
+    host: "군산시",
+    title: "2026 공식 홍보채널 이용 만족도 조사",
+    prize: "CJ 상품권 1만 원권 · 100명",
+    prizeValue: 10000,
+    winners: 100,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 23:30 마감",
+    announce: "2027-01-08(금) 군산시 홈페이지",
+    category: "survey",
+    hint: "",
+    note: "31문항 · 공식 채널 이용자 대상 · 네이버폼",
+    url: "https://form.naver.com/response/K2yehtXILkv"
+  },
+  {
+    id: "smc-20261230",
+    host: "서울특별시의회",
+    title: "월간 《서울의회》 12월호 가로세로 낱말퀴즈",
+    prize: "투썸 떠먹는 아박+아메리카노 · 10명",
+    prizeValue: 8000,
+    winners: 10,
+    deadline: "2026-12-30",
+    deadlineLabel: "12/30(수) 마감",
+    announce: "《서울의회》 2027년 1월호 웹진",
+    category: "quiz",
+    hint: "가로: 시민·상생협력·책임의정 / 세로: 알파쉽·기초의원·도시경쟁력",
+    note: "6문항 낱말퀴즈 · 웹진 이벤트 페이지",
+    url: "https://webzine.smc.seoul.kr/2026/12/event.html"
+  },
+  {
+    id: "hangeul-quiz-20261231",
+    host: "국립한글박물관 《한박웃음》",
+    title: "12월호 소식지 읽고 정답 맞히기",
+    prize: "네이버페이 5,000원 · 20명",
+    prizeValue: 5000,
+    winners: 20,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "당첨자 개별 문자 안내",
+    category: "quiz",
+    hint: "세벌식 · 공안과 · 컴퓨터",
+    note: "3문항 · 30초 제한 · 구글폼",
+    url: "https://www.hangeul.go.kr/webzine/202612/sub3_1.html"
+  },
+  {
+    id: "hangeul-match-20261231",
+    host: "국립한글박물관 《한박웃음》",
+    title: "뒤집어라, 이달의 장면",
+    prize: "메가MGC커피 3,000원 · 20명",
+    prizeValue: 3000,
+    winners: 20,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "당첨자 개별 문자 안내",
+    category: "quiz",
+    hint: "4×4 카드 8쌍 · 60초",
+    note: "카드 짝맞추기 후 구글폼 참여",
+    url: "https://www.hangeul.go.kr/webzine/202612/sub3_2.html"
+  },
+  {
+    id: "kigam-20270107",
+    host: "한국지질자원연구원(KIGAM)",
+    title: "e-소식지·SNS 채널 만족도 조사",
+    prize: "네이버페이 1만 원권 · 30명",
+    prizeValue: 10000,
+    winners: 30,
+    deadline: "2027-01-07",
+    deadlineLabel: "1/7(목) 23:59 마감",
+    announce: "2027-01-14(목) 발표",
+    category: "survey",
+    hint: "",
+    note: "구독 안 한 사람도 응답 가능 · 네이버폼",
+    url: "https://form.naver.com/response/FJ79E5yC8NY"
+  },
+  {
+    id: "ekr-20261231",
+    host: "한국농어촌공사",
+    title: "웹진 《흙사랑 물사랑》 11+12월호 퀴즈",
+    prize: "배달의민족 5만 원(2명) · 투썸 5천 원(20명)",
+    prizeValue: 50000,
+    winners: 22,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027년 1+2월호 웹진 공지",
+    category: "quiz",
+    hint: "② 옥구서부수리조합",
+    note: "1문항 객관식 · 구글폼",
+    url: "https://m.site.naver.com/2lAMP"
+  },
+  {
+    id: "insa-20261231",
+    host: "인사혁신처",
+    title: "국민추천제 홍보 문구 공모",
+    prize: "최우수 10만 원(2명) · 우수 5만 원(3명) · 커피 쿠폰(165명)",
+    prizeValue: 100000,
+    winners: 170,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 23:30 마감",
+    announce: "2027년 1월 중 국민추천제 홈페이지",
+    category: "survey",
+    hint: "",
+    note: "대표·부가 문구 + 사유 작성 · 네이버폼",
+    url: "https://form.naver.com/response/8KdmBcTRjYg"
+  },
+  {
+    id: "khmc-20270131",
+    host: "강동경희대학교병원",
+    title: "《FOR YOU+》 겨울호(vol.165) 퀴즈",
+    prize: "커피 기프티콘 · 10명",
+    prizeValue: 4500,
+    winners: 10,
+    deadline: "2027-01-31",
+    deadlineLabel: "1/31(일) 23:30 마감",
+    announce: "2027-02-08 예정",
+    category: "quiz",
+    hint: "심근경색 · 관상동맥우회술 · 부정맥",
+    note: "초성 3문항 · 주소 입력 · 네이버폼",
+    url: "https://form.naver.com/response/KhUm4JnbYck"
+  },
+  {
+    id: "haitai-20261231",
+    host: "해태제과",
+    title: "버터링&사브레 사연공모 이벤트",
+    prize: "사브레 1박스(10명) · 버터링 1박스(10명)",
+    prizeValue: 20000,
+    winners: 20,
+    deadline: "2026-12-31",
+    deadlineLabel: "12/31(목) 마감",
+    announce: "2027년 1월 초 홈페이지 발표",
+    category: "survey",
+    hint: "",
+    note: "사연 + 주소 입력 · 네이버폼",
+    url: "https://form.naver.com/response/3ZsjIwArV5r"
+  },
+  {
+    id: "cheonan-20270101",
+    host: "천안흥타령관",
+    title: "캐릭터 이름을 지어줄래?",
+    prize: "배달상품권 2만 원(2명) · 토스트 상품권 5천 원(20명)",
+    prizeValue: 20000,
+    winners: 22,
+    deadline: "2027-01-01",
+    deadlineLabel: "1/1(금) 00:30 마감",
+    announce: "2027-01-08 예정",
+    category: "survey",
+    hint: "",
+    note: "캐릭터 2종 이름 + 이유 · 인스타 팔로우는 선택",
+    url: "https://form.naver.com/response/8CLfitHlb5c"
+  },
+  {
+    id: "sh-20261224",
+    host: "SH공사",
+    title: "SH 청렴일보 도전! 시민 팩트체커",
+    prize: "메가커피 카페라떼 기프티콘 · 100명",
+    prizeValue: 4000,
+    winners: 100,
+    deadline: "2026-12-24",
+    deadlineLabel: "12/24(목) 18:00 마감",
+    announce: "당첨 시 개별 연락",
+    category: "quiz",
+    hint: "ISO 37001·37301 / 모바일 청렴 클린콜 / SH 퇴직자 윤리지침",
+    note: "퀴즈 3문항 + 정책투표 · 네이버폼",
+    url: "https://form.naver.com/response/IMG7wP92VsG"
+  },
+  {
+    id: "keyst-20261224",
+    host: "국민체육진흥공단",
+    title: "2026 경륜·경정 브랜드 공감도 조사",
+    prize: "네이버페이 포인트 5,000원권 · 200명",
+    prizeValue: 5000,
+    winners: 200,
+    deadline: "2026-12-24",
+    deadlineLabel: "12/24(목) 마감",
+    announce: "2026-12-30 공식 SNS 발표",
+    category: "survey",
+    hint: "",
+    note: "20문항 · 네이버폼",
+    url: "https://form.naver.com/response/JrXZLp8092S"
+  },
+  {
+    id: "kindoh-20261227",
+    host: "킨도",
+    title: "꿈꾸는 소원트리",
+    prize: "시그니엘 서울 더라운지 2인 이용권(1명) · 메가커피 아이스아메리카노(300명)",
+    prizeValue: 300000,
+    winners: 301,
+    deadline: "2026-12-27",
+    deadlineLabel: "12/27(일) 마감",
+    announce: "2026-12-29(화) 개별 안내",
+    category: "survey",
+    hint: "",
+    note: "소원 한 줄 작성 · 1인 1회",
+    url: "https://kindohwish.co.kr/"
+  },
+  {
+    id: "jeju-20261227",
+    host: "제주관광공사",
+    title: "12월 제주관광 데이터 한판! 퀴즈",
+    prize: "네이버페이 포인트 1만 원 · 50명",
+    prizeValue: 10000,
+    winners: 50,
+    deadline: "2026-12-27",
+    deadlineLabel: "12/27(일) 마감",
+    announce: "2026-12-28 발표 (제주관광빅데이터플랫폼)",
+    category: "quiz",
+    hint: "③ 자연경관 감상 / ① 가족·친지 / ④ 일반 렌터카 / ② 3.75일 / ③ 산·오름·올레길 트레킹",
+    note: "5문항 객관식 · 네이버폼",
+    url: "https://form.naver.com/response/6HNYBNx9kx1"
+  },
+  {
+    id: "gfac-20261227",
+    host: "강남문화재단",
+    title: "12월 홍보 이벤트 만족도 조사",
+    prize: "네이버페이 1만 원권(46명) + 컴포즈커피 모카프라페(81명)",
+    prizeValue: 10000,
+    winners: 127,
+    deadline: "2026-12-27",
+    deadlineLabel: "12/27(일) 23:30 마감",
+    announce: "2026-12-28(월) 예정 개별 연락",
+    category: "survey",
+    hint: "",
+    note: "이용경험없음 선택 가능 · 네이버폼",
+    url: "https://form.naver.com/response/JWE3vkc5d1B"
+  },
+  {
+    id: "koipa-20261227",
+    host: "한국지식재산보호원",
+    title: "위조상품 예방 이벤트",
+    prize: "투썸플레이스 5,000원권 · 추첨",
+    prizeValue: 5000,
+    winners: 0,
+    deadline: "2026-12-27",
+    deadlineLabel: "12/27(일) 마감",
+    announce: "종료 후 2주 이내 발송",
+    category: "survey",
+    hint: "",
+    note: "감정 게임 소감 20자 이상 · 구글폼",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLScxu1foz7vngWo5Lnc8kBQPL3QYOeDzvyoKMpp3FMWzRPANog/viewform"
+  },
+  {
+    id: "bepa-20261227",
+    host: "부산경제진흥원",
+    title: "2026 BEST 지원사업 투표 이벤트",
+    prize: "투썸 뉴욕치즈 피스 + 아메리카노 R 2잔 · 20명",
+    prizeValue: 15000,
+    winners: 20,
+    deadline: "2026-12-27",
+    deadlineLabel: "12/27(일) 마감",
+    announce: "2026-12-29(화) 이메일로 경품 발송",
+    category: "survey",
+    hint: "",
+    note: "9개 후보 중 1개 투표 · 네이버폼",
+    url: "https://form.naver.com/response/ACscBoq8Alf"
+  },
+  {
+    id: "drug-20261227",
+    host: "한국의약품안전관리원",
+    title: "마약청정 대한민국 정보시스템 만족도 조사",
+    prize: "기프티콘 3,000원 상당 · 40명",
+    prizeValue: 3000,
+    winners: 40,
+    deadline: "2026-12-27",
+    deadlineLabel: "12/27(일) 마감",
+    announce: "별도 공지 없음",
+    category: "survey",
+    hint: "",
+    note: "전 문항 선택 응답 · walla 폼",
+    url: "https://form.drugsafe.or.kr/v/lPACrd9aG38LAVw86CJQ"
   }
 ];
 
@@ -1520,7 +2090,8 @@ function ddayText(d) {
 function updateStats() {
   const totalWinners = EVENTS.reduce((s, ev) => s + ev.winners, 0);
   const doneCount = EVENTS.filter(ev => isDone(ev.id)).length;
-  document.getElementById("stat-total").textContent = EVENTS.length + "건";
+  const liveCount = EVENTS.filter(ev => daysLeft(ev.deadline) >= 0).length;
+  document.getElementById("stat-total").textContent = liveCount + "건";
   document.getElementById("stat-winners").textContent = totalWinners.toLocaleString() + "명+";
   document.getElementById("stat-done").textContent = doneCount + "건";
 }
@@ -1669,7 +2240,7 @@ function render() {
 
   let list = EVENTS.filter(ev => {
     const d = daysLeft(ev.deadline);
-    if (currentFilter === "soon" && d > 2) return false;
+    if (currentFilter === "soon" && (d < 0 || d > 2)) return false;
     if (currentFilter === "big" && !ev.big && ev.prizeValue < 30000) return false;
     if (currentFilter === "quiz" && ev.category !== "quiz") return false;
     if (currentFilter === "survey" && ev.category !== "survey") return false;
@@ -1682,7 +2253,8 @@ function render() {
   });
 
   if (sort === "deadline") {
-    list.sort((a, b) => a.deadline.localeCompare(b.deadline) || b.prizeValue - a.prizeValue);
+    const ended = ev => daysLeft(ev.deadline) < 0 ? 1 : 0;
+    list.sort((a, b) => ended(a) - ended(b) || a.deadline.localeCompare(b.deadline) || b.prizeValue - a.prizeValue);
   } else if (sort === "prize") {
     list.sort((a, b) => b.prizeValue - a.prizeValue || a.deadline.localeCompare(b.deadline));
   } else if (sort === "winners") {
@@ -1697,7 +2269,7 @@ function render() {
   gridEl.innerHTML = list.map(ev => {
     const d = daysLeft(ev.deadline);
     const done = isDone(ev.id);
-    const urgent = d <= 1;
+    const urgent = d >= 0 && d <= 1;
     const hintShown = revealedHints.has(ev.id);
     const hintBlock = ev.hint
       ? (hintShown
