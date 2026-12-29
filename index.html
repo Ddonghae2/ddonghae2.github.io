@@ -1000,6 +1000,322 @@ body {
   font-weight: 700;
   color: var(--ink-muted);
 }
+
+/* ── 🎭 패러디 광고 (재미로 보는 패러디 · 실제 기업과 무관) ──
+   · 상단 롤링 배너(.parody-strip): 5초마다 부드럽게 넘어가는 슬림 가로형, 좌우 화살표·점 클릭 가능
+   · 경품 그리드 중간 카드(.parody-card): 기존 유리 티켓 톤에 맞춘 패러디 광고 카드
+   · 클릭하면 이동하지 않고 "😂 속으셨죠?" 토스트만 표시 */
+.parody-strip {
+  margin-top: 16px;
+  position: relative;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 214, 130, 0.85);
+  background:
+    radial-gradient(420px 120px at 0% 0%, rgba(255, 219, 233, 0.52), transparent 70%),
+    radial-gradient(360px 130px at 100% 100%, rgba(203, 233, 255, 0.50), transparent 70%),
+    linear-gradient(150deg, rgba(255, 246, 250, 0.74) 0%, rgba(238, 226, 255, 0.66) 48%, rgba(255, 240, 248, 0.72) 100%);
+  -webkit-backdrop-filter: var(--glass-blur-panel);
+  backdrop-filter: var(--glass-blur-panel);
+  box-shadow:
+    0 0 0 1px rgba(190, 160, 240, 0.45),
+    0 0 22px rgba(255, 200, 228, 0.38),
+    0 6px 0 rgba(150, 120, 200, 0.20),
+    0 12px 24px rgba(120, 90, 170, 0.14);
+  color: #342352;
+  overflow: hidden;
+}
+.parody-strip[hidden] { display: none; }
+
+.parody-strip-cap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 3px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #5b3fb8;
+}
+.parody-strip-cap-note {
+  font-weight: 600;
+  color: #6b5a8e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.parody-strip-close {
+  flex: 0 0 auto;
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(190, 160, 240, 0.55);
+  background: rgba(255, 255, 255, 0.66);
+  color: #5b3fb8;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.parody-strip-close:active { transform: scale(0.94); }
+
+.parody-rail { position: relative; }
+.parody-viewport { overflow: hidden; }
+.parody-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.24, 1);
+  will-change: transform;
+}
+
+.parody-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 36px 8px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(130deg, var(--pa-a) 0%, var(--pa-b) 100%);
+  color: var(--pa-ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+.parody-slide:active { filter: brightness(0.97); }
+.parody-slide:focus-visible { outline: 2.5px solid #5b3fb8; outline-offset: -3px; }
+
+.parody-mark {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 0 rgba(120, 90, 170, 0.14);
+}
+
+.parody-copy { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; }
+.parody-top { display: flex; align-items: center; gap: 5px 6px; flex-wrap: wrap; }
+.parody-brand {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--pa-ink);
+  letter-spacing: -0.01em;
+}
+.parody-en {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--pa-ink);
+  opacity: 0.72;
+}
+.parody-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(52, 35, 82, 0.82);
+  color: #fff5fb;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.parody-line { display: block; }
+.parody-slide .parody-headline {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--pa-ink);
+}
+.parody-slide .parody-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--pa-ink);
+  opacity: 0.9;
+}
+.parody-slide .parody-cta {
+  flex: 0 0 auto;
+  display: none;
+  align-items: center;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  color: var(--pa-ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(120, 90, 170, 0.12);
+}
+@media (min-width: 640px) {
+  .parody-slide .parody-cta { display: inline-flex; }
+  .parody-slide { padding: 10px 40px 9px; }
+}
+
+.parody-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  padding: 0 0 3px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(190, 160, 240, 0.55);
+  background: rgba(255, 255, 255, 0.82);
+  color: #4b2f8f;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(120, 90, 170, 0.18);
+}
+.parody-arrow:active { transform: translateY(-50%) scale(0.94); }
+.parody-arrow-prev { left: 5px; }
+.parody-arrow-next { right: 5px; }
+
+.parody-dots { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 4px 0 7px; }
+.parody-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(120, 90, 170, 0.28);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+.parody-dot.active { width: 18px; background: linear-gradient(90deg, #ff9ec6 0%, #b79bff 100%); }
+
+/* 패러디 브랜드 파스텔 팔레트 */
+.pa-ssamssong { --pa-a: rgba(196, 228, 255, 0.90); --pa-b: rgba(220, 208, 255, 0.90); --pa-ink: #23346e; }
+.pa-alzi { --pa-a: rgba(196, 240, 226, 0.90); --pa-b: rgba(206, 232, 255, 0.90); --pa-ink: #15524a; }
+.pa-starbucksu { --pa-a: rgba(247, 224, 202, 0.92); --pa-b: rgba(255, 214, 232, 0.90); --pa-ink: #5b2f1a; }
+.pa-koupong { --pa-a: rgba(255, 210, 204, 0.92); --pa-b: rgba(255, 230, 190, 0.90); --pa-ink: #6e2216; }
+.pa-baegopm { --pa-a: rgba(255, 231, 165, 0.92); --pa-b: rgba(255, 205, 190, 0.90); --pa-ink: #5f3707; }
+.pa-googul { --pa-a: rgba(204, 232, 255, 0.90); --pa-b: rgba(214, 245, 208, 0.90); --pa-ink: #1e4a6b; }
+
+/* 그리드 중간 카드형 패러디 광고 — 기존 유리 티켓 톤 유지 */
+.parody-card {
+  cursor: pointer;
+  border-color: rgba(255, 255, 255, 0.88);
+  background:
+    linear-gradient(158deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.10) 36%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(140deg, var(--pa-a) 0%, var(--pa-b) 100%);
+}
+.parody-card:active { transform: scale(0.99); }
+.parody-meta-right { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.parody-ad-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.70);
+  border: 1px solid rgba(120, 90, 170, 0.28);
+  color: var(--pa-ink);
+}
+.parody-hide {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(120, 90, 170, 0.30);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--pa-ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.parody-hide:active { transform: scale(0.94); }
+.parody-card-brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.parody-card .parody-brand { font-size: 21px; }
+.parody-card .parody-en { font-size: 10.5px; }
+.parody-card .parody-headline {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 19px;
+  line-height: 1.28;
+  color: var(--pa-ink);
+}
+.parody-card .parody-sub {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--pa-ink);
+  opacity: 0.92;
+}
+.parody-foot { grid-template-columns: 1fr; }
+.parody-card .parody-cta {
+  min-height: 46px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--pa-ink);
+  color: #fff8fd;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.parody-card .parody-cta:active { transform: scale(0.97); }
+
+/* 😂 속으셨죠? 토스트 */
+.parody-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 18px);
+  z-index: 80;
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  padding: 11px 16px 10px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 222, 138, 0.95);
+  background: rgba(52, 35, 82, 0.94);
+  color: #fff5fb;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(52, 35, 82, 0.35), 0 0 20px rgba(255, 200, 228, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.parody-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.parody-toast-main { font-size: 14.5px; font-weight: 800; line-height: 1.35; }
+.parody-toast-sub { margin-top: 3px; font-size: 11px; font-weight: 600; color: #e6d8ff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .parody-track { transition: none; }
+  .parody-toast { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -1062,6 +1378,23 @@ body {
       <button class="luck-tab" type="button" role="tab" aria-selected="false" data-luck="snack">🍗 간식·치킨</button>
     </div>
     <div class="luck-result" id="luck-result" aria-live="polite"></div>
+  </section>
+
+  <!-- 🎭 패러디 광고 롤링 배너 (재미로 보는 패러디 · 실제 기업과 무관) -->
+  <section class="parody-strip" id="parody-strip" aria-label="패러디 광고 (실제 기업과 무관)">
+    <div class="parody-strip-cap">
+      <span>🎭 패러디 광고</span>
+      <span class="parody-strip-cap-note">재미로 보는 패러디예요 · 실제 기업과 무관</span>
+      <button class="parody-strip-close" id="parody-strip-close" type="button" aria-label="패러디 배너 숨기기">×</button>
+    </div>
+    <div class="parody-rail">
+      <button class="parody-arrow parody-arrow-prev" id="parody-prev" type="button" aria-label="이전 패러디 광고">‹</button>
+      <div class="parody-viewport">
+        <div class="parody-track" id="parody-track"></div>
+      </div>
+      <button class="parody-arrow parody-arrow-next" id="parody-next" type="button" aria-label="다음 패러디 광고">›</button>
+    </div>
+    <div class="parody-dots" id="parody-dots" role="tablist" aria-label="패러디 광고 넘기기"></div>
   </section>
 
   <section class="controls" aria-label="검색과 필터">
@@ -2309,6 +2642,171 @@ luckBox.addEventListener("click", (e) => {
 });
 renderLuck();
 
+/* ── 🎭 패러디 광고 (재미로 보는 패러디 · 실제 기업과 무관) ──
+   · PARODY_ADS 6종. 클릭해도 이동하지 않고 "😂 속으셨죠?" 토스트만 띄운다.
+   · 상단 롤링 배너(#parody-track)는 5초마다 자동 전환 + 좌우 화살표/점 클릭.
+   · 경품 그리드에는 6번째·15번째 카드 뒤에 카드형 패러디 광고를 끼워 넣는다.
+   · 숨기기(×) 상태는 localStorage에 기억한다. */
+const PARODY_ADS = [
+  { id: "ssamssong", brand: "쌈쏭", en: "SSAMSSONG", emoji: "📱",
+    headline: "폴드 갖고 싶다고 울지 마세요.",
+    sub: "일단 여기서 무료 응모부터! (경품에 폴드 뜰 때까지)" },
+  { id: "alzi", brand: "알지", en: "ALZI", emoji: "🧊",
+    headline: "알지? 가전은 알지,",
+    sub: "공짜 커피는 여기인 거 알지?" },
+  { id: "starbucksu", brand: "스타벅수", en: "STARBUCKSU", emoji: "☕",
+    headline: "아아 1잔 값 4,500원 아껴서",
+    sub: "무료 경품 80건 돌리기. 합리적 소비." },
+  { id: "koupong", brand: "쿠퐁", en: "KOUPONG", emoji: "🚀",
+    headline: "로켓배송보다 빠른 건",
+    sub: "오늘 자정 마감 임박 응모!" },
+  { id: "baegopm", brand: "배고픔의민족", en: "BAEGOPM", emoji: "🍗",
+    headline: "치킨 이벤트 3개 넣으면",
+    sub: "기분상 오늘 야식 확보." },
+  { id: "googul", brand: "구굴", en: "GOOGUL", emoji: "🔎",
+    headline: "모르면 구굴, 공짜면 똥해.",
+    sub: "검색하지 말고 바로 클릭!" }
+];
+const PARODY_KEY = "ddh_parody_";
+const PARODY_INTERVAL = 5000;
+const GRID_AD_AFTER = [6, 15];   // 카드 목록의 N번째 경품 카드 뒤에 패러디 카드 삽입
+
+function parodyHidden(scope) {
+  try { return localStorage.getItem(PARODY_KEY + scope) === "1"; } catch (e) { return false; }
+}
+function hideParody(scope) {
+  try { localStorage.setItem(PARODY_KEY + scope, "1"); } catch (e) {}
+}
+
+let parodyToastTimer = null;
+function showParodyToast() {
+  const t = document.getElementById("parody-toast");
+  if (!t) return;
+  t.classList.add("show");
+  clearTimeout(parodyToastTimer);
+  parodyToastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function parodyCardHtml(ad) {
+  return `
+      <article class="ticket parody-card pa-${ad.id}" data-parody-card="${ad.id}">
+        <div class="ticket-body">
+          <div class="ticket-meta">
+            <span class="parody-badge">패러디 · 실제 기업과 무관</span>
+            <span class="parody-meta-right">
+              <span class="parody-ad-tag">AD</span>
+              <button class="parody-hide" type="button" data-hide-parody="card-${ad.id}" aria-label="${escapeHtml(ad.brand)} 패러디 광고 숨기기">×</button>
+            </span>
+          </div>
+          <div class="parody-card-brand">
+            <span class="parody-mark" aria-hidden="true">${ad.emoji}</span>
+            <span class="parody-brand">${escapeHtml(ad.brand)}</span>
+            <span class="parody-en">${escapeHtml(ad.en)}</span>
+          </div>
+          <h2 class="parody-headline">${escapeHtml(ad.headline)}</h2>
+          <div class="parody-sub">${escapeHtml(ad.sub)}</div>
+        </div>
+        <div class="perf"><span class="notch-l"></span></div>
+        <div class="ticket-foot parody-foot">
+          <button class="parody-cta" type="button">눌러 보기 →</button>
+        </div>
+      </article>`;
+}
+
+/* ── 상단 롤링 패러디 배너 ── */
+const stripEl = document.getElementById("parody-strip");
+const parodyTrackEl = document.getElementById("parody-track");
+const parodyDotsEl = document.getElementById("parody-dots");
+let parodyIndex = 0;
+let parodyTimer = null;
+
+function parodySlideHtml(ad) {
+  return `
+      <button class="parody-slide pa-${ad.id}" type="button" data-parody="${ad.id}" aria-label="패러디 광고 ${escapeHtml(ad.brand)}: ${escapeHtml(ad.headline + " " + ad.sub)} (실제 기업과 무관)">
+        <span class="parody-mark" aria-hidden="true">${ad.emoji}</span>
+        <span class="parody-copy">
+          <span class="parody-top">
+            <span class="parody-brand">${escapeHtml(ad.brand)}</span>
+            <span class="parody-en">${escapeHtml(ad.en)}</span>
+            <span class="parody-badge">패러디 · 실제 기업과 무관</span>
+          </span>
+          <span class="parody-line">
+            <span class="parody-headline">${escapeHtml(ad.headline)}</span>
+            <span class="parody-sub"> ${escapeHtml(ad.sub)}</span>
+          </span>
+        </span>
+        <span class="parody-cta" aria-hidden="true">눌러 보기 →</span>
+      </button>`;
+}
+
+function goParody(i) {
+  if (!parodyTrackEl) return;
+  const n = PARODY_ADS.length;
+  parodyIndex = ((i % n) + n) % n;
+  parodyTrackEl.style.transform = "translateX(-" + (parodyIndex * 100) + "%)";
+  if (parodyDotsEl) {
+    parodyDotsEl.querySelectorAll(".parody-dot").forEach((d, k) => {
+      d.classList.toggle("active", k === parodyIndex);
+      d.setAttribute("aria-selected", k === parodyIndex ? "true" : "false");
+    });
+  }
+}
+
+function stopParodyTimer() {
+  if (parodyTimer) { clearInterval(parodyTimer); parodyTimer = null; }
+}
+
+function startParodyTimer() {
+  stopParodyTimer();
+  if (!stripEl || stripEl.hidden) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  parodyTimer = setInterval(() => {
+    if (!document.hidden) goParody(parodyIndex + 1);
+  }, PARODY_INTERVAL);
+}
+
+function initParodyStrip() {
+  if (!stripEl || !parodyTrackEl) return;
+  if (parodyHidden("strip")) { stripEl.hidden = true; return; }
+  parodyTrackEl.innerHTML = PARODY_ADS.map(parodySlideHtml).join("");
+  if (parodyDotsEl) {
+    parodyDotsEl.innerHTML = PARODY_ADS.map((ad, i) =>
+      `<button class="parody-dot" type="button" role="tab" aria-selected="false" data-parody-dot="${i}" aria-label="${i + 1}번째 패러디 광고: ${escapeHtml(ad.brand)}"></button>`
+    ).join("");
+    parodyDotsEl.addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-parody-dot]");
+      if (!dot) return;
+      goParody(Number(dot.dataset.parodyDot));
+      startParodyTimer();
+    });
+  }
+  goParody(0);
+
+  const prevBtn = document.getElementById("parody-prev");
+  const nextBtn = document.getElementById("parody-next");
+  if (prevBtn) prevBtn.addEventListener("click", () => { goParody(parodyIndex - 1); startParodyTimer(); });
+  if (nextBtn) nextBtn.addEventListener("click", () => { goParody(parodyIndex + 1); startParodyTimer(); });
+  stripEl.addEventListener("click", (e) => {
+    if (e.target.closest(".parody-slide")) showParodyToast();
+  });
+  const closeBtn = document.getElementById("parody-strip-close");
+  if (closeBtn) closeBtn.addEventListener("click", () => {
+    hideParody("strip");
+    stripEl.hidden = true;
+    stopParodyTimer();
+  });
+  stripEl.addEventListener("mouseenter", stopParodyTimer);
+  stripEl.addEventListener("mouseleave", startParodyTimer);
+  stripEl.addEventListener("focusin", stopParodyTimer);
+  stripEl.addEventListener("focusout", (e) => {
+    if (!stripEl.contains(e.relatedTarget)) startParodyTimer();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopParodyTimer(); else startParodyTimer();
+  });
+  startParodyTimer();
+}
+
 function render() {
   updateStats();
   const q = searchEl.value.trim().toLowerCase();
@@ -2342,7 +2840,7 @@ function render() {
     return;
   }
 
-  gridEl.innerHTML = list.map(ev => {
+  const cards = list.map(ev => {
     const d = daysLeft(ev.deadline);
     const done = isDone(ev.id);
     const urgent = d >= 0 && d <= 1;
@@ -2381,10 +2879,38 @@ function render() {
         </div>
       </article>
     `;
-  }).join("");
+  });
+
+  // 🎭 패러디 카드 광고: 6번째·15번째 경품 카드 뒤에 끼워 넣는다 (숨긴 광고는 제외, 날짜마다 순서가 바뀜)
+  const adPool = PARODY_ADS.filter(ad => !parodyHidden("card-" + ad.id));
+  const adSlots = new Map();
+  if (adPool.length) {
+    const seed = hashStr(dateKeyKst());
+    GRID_AD_AFTER.filter(pos => cards.length >= pos).slice(0, adPool.length).forEach((pos, i) => {
+      adSlots.set(pos, adPool[(seed + i) % adPool.length]);
+    });
+  }
+  let gridHtml = "";
+  cards.forEach((card, i) => {
+    gridHtml += card;
+    const ad = adSlots.get(i + 1);
+    if (ad) gridHtml += parodyCardHtml(ad);
+  });
+  gridEl.innerHTML = gridHtml;
 }
 
 gridEl.addEventListener("click", (e) => {
+  const hideAdBtn = e.target.closest("[data-hide-parody]");
+  if (hideAdBtn) {
+    hideParody(hideAdBtn.dataset.hideParody);
+    render();
+    return;
+  }
+  const adCard = e.target.closest("[data-parody-card]");
+  if (adCard) {
+    showParodyToast();
+    return;
+  }
   const hintBtn = e.target.closest("[data-hint]");
   if (hintBtn) {
     revealedHints.add(hintBtn.dataset.hint);
@@ -2409,6 +2935,7 @@ searchEl.addEventListener("input", render);
 sortEl.addEventListener("change", render);
 
 render();
+initParodyStrip();
 </script>
 <script>
 /* ── 파스텔 갤럭시 별빛 필드 ──
@@ -2942,5 +3469,9 @@ render();
   resize();
 })();
 </script>
+<div class="parody-toast" id="parody-toast" role="status" aria-live="polite">
+  <div class="parody-toast-main">😂 속으셨죠? 진짜 경품은 아래 목록에 있어요!</div>
+  <div class="parody-toast-sub">재미로 만든 패러디 광고예요 · 실제 기업과 무관</div>
+</div>
 </body>
 </html>
