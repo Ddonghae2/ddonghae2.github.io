@@ -22,6 +22,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#dcd3ff">
 <meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="assets/kkaguri-logo.png">
+<link rel="apple-touch-icon" href="assets/kkaguri-logo.png">
 <style>
 /*
   테마: 몽환 파스텔 갤럭시 (2026-12-28 갱신)
@@ -181,15 +183,31 @@ body {
 }
 
 .mascot {
-  flex: 0 0 54px;
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  background: linear-gradient(145deg, #fff3b0 0%, #ffd76e 42%, #ff9ec2 100%);
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #eaf7c8 0%, #cde89a 55%, #ffe7a6 100%);
   border: 2.5px solid #fffdf2;
-  display: grid;
-  place-items: center;
+  overflow: hidden;
   box-shadow: 0 0 0 2px rgba(155, 127, 240, 0.45), 0 0 20px rgba(255, 210, 130, 0.60), 0 3px 0 rgba(120, 90, 170, 0.22);
+}
+
+.mascot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 480px) {
+  .mascot {
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+  }
 }
 
 .brand h1 {
@@ -1332,15 +1350,8 @@ body {
 
     <div class="sign-top">
       <div class="brand">
-        <div class="mascot" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-            <rect x="6" y="7" width="24" height="4.5" rx="2.2" fill="#2a1063"/>
-            <rect x="11" y="10" width="4.5" height="16" rx="2" fill="#2a1063"/>
-            <rect x="20.5" y="10" width="4.5" height="16" rx="2" fill="#2a1063"/>
-            <rect x="5" y="24.5" width="26" height="4.5" rx="2.2" fill="#2a1063"/>
-            <circle cx="15" cy="18" r="1.8" fill="#fffdf5"/>
-            <circle cx="21" cy="18" r="1.8" fill="#fffdf5"/>
-          </svg>
+        <div class="mascot">
+          <img src="assets/kkaguri-logo.png" alt="까구리 로고" width="64" height="64">
         </div>
         <div>
           <h1>노로그인 무료경품 · 똥해</h1>
