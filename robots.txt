@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://ddonghae2.github.io/sitemap.xml
