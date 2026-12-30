@@ -1342,6 +1342,119 @@ body {
   .parody-track { transition: none; }
   .parody-toast { transition: none; }
 }
+
+/* ── 🎵 똥해 한영 믹스 주제가 MV 플레이어 카드 ── */
+.mv-card {
+  margin-top: 16px;
+  position: relative;
+  overflow: hidden;
+  padding: 16px 16px 15px;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 214, 150, 0.88);
+  background:
+    radial-gradient(420px 140px at 0% 0%, rgba(255, 219, 233, 0.58), transparent 70%),
+    radial-gradient(360px 140px at 100% 100%, rgba(220, 211, 255, 0.58), transparent 70%),
+    linear-gradient(150deg, rgba(255, 246, 250, 0.74) 0%, rgba(255, 233, 240, 0.66) 46%, rgba(232, 222, 255, 0.66) 72%, rgba(255, 250, 253, 0.74) 100%);
+  -webkit-backdrop-filter: var(--glass-blur-panel);
+  backdrop-filter: var(--glass-blur-panel);
+  box-shadow:
+    0 0 0 1px rgba(190, 160, 240, 0.45),
+    0 0 22px rgba(255, 190, 220, 0.42),
+    0 0 40px rgba(214, 190, 255, 0.32),
+    0 8px 20px rgba(120, 90, 170, 0.18);
+  color: #342352;
+  text-align: center;
+}
+.mv-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #4b2f8f;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.mv-sub {
+  margin: 5px 0 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #5f5186;
+}
+.mv-frame {
+  width: min(100%, 300px);
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1a1030;
+  border: 2.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 2px rgba(190, 160, 240, 0.45),
+    0 0 24px rgba(255, 190, 224, 0.55),
+    0 12px 26px rgba(120, 90, 170, 0.28);
+}
+.mv-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #1a1030;
+  border-radius: 17px;
+  object-fit: cover;
+}
+.mv-details {
+  width: min(100%, 300px);
+  margin: 13px auto 0;
+  text-align: center;
+}
+.mv-details summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1.5px solid rgba(190, 160, 240, 0.6);
+  background: rgba(255, 255, 255, 0.62);
+  color: #4b2f8f;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: 0 2px 0 rgba(120, 90, 170, 0.14);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.mv-details summary::-webkit-details-marker { display: none; }
+.mv-details summary::after { content: "▾"; font-size: 0.9em; transition: transform 0.2s ease; }
+.mv-details[open] summary::after { transform: rotate(180deg); }
+.mv-details summary:hover { background: rgba(255, 255, 255, 0.82); }
+.mv-details summary:active { transform: scale(0.96); }
+.mv-details summary:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 2px; }
+.mv-lyrics {
+  margin-top: 11px;
+  padding: 12px 16px 13px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(190, 160, 240, 0.45);
+  background: rgba(255, 255, 255, 0.66);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #342352;
+}
+.mv-lyrics p { margin: 0; }
+.mv-lyrics .mv-part {
+  display: block;
+  margin: 10px 0 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b5cf6;
+}
+.mv-lyrics .mv-part:first-child { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -1384,6 +1497,33 @@ body {
       </div>
     </div>
   </header>
+
+  <!-- 🎵 똥해 한영 믹스 주제가 MV 플레이어 -->
+  <section class="mv-card" id="mv" aria-label="똥해 한영 믹스 주제가 MV">
+    <h2 class="mv-title">🎵 똥해 한영 믹스 주제가 MV</h2>
+    <p class="mv-sub">25.8초 · 소리 켜고 14초 하트 폭격 구간 꼭 보세요!</p>
+    <div class="mv-frame">
+      <video controls playsinline preload="metadata" poster="assets/ddonghae-nologin-mv-poster.jpg" width="720" height="1280" aria-label="똥해 한영 믹스 주제가 뮤직비디오">
+        <source src="assets/ddonghae-nologin-mv.mp4" type="video/mp4">
+        브라우저가 동영상을 지원하지 않아요. <a href="assets/ddonghae-nologin-mv.mp4">MV 파일 내려받기</a>
+      </video>
+    </div>
+    <details class="mv-details">
+      <summary>가사 보기</summary>
+      <div class="mv-lyrics">
+        <span class="mv-part">Verse</span>
+        <p>Skip the login, 귀찮은 건 패스!</p>
+        <p>No fee, no stress, 오늘도 득템 찬스!</p>
+        <p>똥해가 찾은 핫한 드롭</p>
+        <p>원클릭으로 jackpot pops!</p>
+        <span class="mv-part">Chorus</span>
+        <p>No Login 무료경품, 똥해!</p>
+        <p>Falling down like shooting stars!</p>
+        <p>커피 치킨 갤럭시 폴드</p>
+        <p>오늘의 당첨 주인공은 바로 YOU!</p>
+      </div>
+    </details>
+  </section>
 
   <section class="luck-box" id="luck-box" aria-label="오늘의 경품 궁합 · 당첨 기운 뽑기">
     <div class="luck-head">
